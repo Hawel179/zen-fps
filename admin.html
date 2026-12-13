@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zen &amp; FPS — Админ-панель</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .adm-wrap { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
+    .adm-box { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 24px; }
+    .adm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .adm-box input, .adm-box select, .adm-box textarea { width: 100%; padding: 10px 12px; background: #0a0a0a; border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; color: #fff; font-size: .95rem; margin-top: 4px; }
+    .adm-box label { font-size: .85rem; color: var(--muted); display: block; }
+    .item-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 10px; background: rgba(0,0,0,0.5); flex-wrap: wrap; }
+    .btn-del { background: #dc2626; border-color: #dc2626; color: #fff; padding: 8px 12px; }
+    .btn-edit { background: #2563eb; border-color: #2563eb; color: #fff; padding: 8px 12px; }
+    #status { margin-top: 12px; font-weight: 700; color: #4ade80; }
+    @media (max-width: 720px) { .adm-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<div class="adm-wrap">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:10px">
+    <a href="index.html" class="logo">ZEN &amp;<span>FPS</span> ADMIN</a>
+    <a href="index.html" class="btn btn-outline">← Вернуться на сайт</a>
+  </div>
+  <div class="adm-box">
+    <h3 style="margin-bottom:10px">1. Ключ доступа GitHub (Token)</h3>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <input type="password" id="ghToken" placeholder="Вставьте ваш GitHub Token" style="flex:1;min-width:240px;margin-top:0">
+      <button class="btn" onclick="saveToken()">Сохранить ключ</button>
+    </div>
+    <p id="status"></p>
+  </div>
+  <div class="adm-box">
+    <h3 id="formTitle" style="margin-bottom:14px">2. Добавить / Редактировать сборку</h3>
+    <input type="hidden" id="editIdx" value="-1">
+    <div class="adm-grid">
+      <div><label>Название ПК</label><input id="fTitle" placeholder="Например: GTX 1070 Gaming"></div>
+      <div><label>Цена</label><input id="fPrice" placeholder="Например: 24 990 ₽"></div>
+      <div><label>Статус (тег сверху)</label><input id="fTag" value="● В наличии • Хит бюджета"></div>
+      <div><label>Игры под заголовком</label><input id="fGames" placeholder="CS2 • GTA V • Cyberpunk 2077 • Full HD"></div>
+      <div><label>Ссылка на Авито</label><input id="fLink" placeholder="Вставьте ссылку на объявление Авито"></div>
+      <div><label>Фото (выберите файл или укажите путь)</label><input type="file" id="fFile" accept="image/*"><input id="fImg" placeholder="image/pc5.jpg" style="margin-top:6px"></div>
+      <div><label>Процессор для теста FPS</label><select id="selCpu"></select></div>
+      <div><label>Видеокарта для теста FPS</label><select id="selGpu"></select></div>
+      <div><label>ОЗУ для теста FPS</label><select id="selRam"></select></div>
+      <div style="grid-column:1/-1"><label>Характеристики (Название: Значение с новой строки)</label>
+        <textarea id="fSpecs" rows="5" placeholder="Процессор: Intel Core i5-4590 (4 ядра)&#10;Видеокарта: NVIDIA GTX 1070 8GB&#10;Память: 16 ГБ DDR3 (двухканал)"></textarea>
+      </div>
+    </div>
+    <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn" onclick="saveBuild()">Сохранить и опубликовать на сайт</button>
+      <button class="btn btn-outline" onclick="resetForm()">Очистить форму</button>
+    </div>
+  </div>
+  <div class="adm-box">
+    <h3 style="margin-bottom:14px">3. Текущие сборки на сайте</h3>
+    <div id="buildsList">Загрузка списка...</div>
+  </div>
+</div>
+<div style="display:none"><table id="fpsBody"></table><select id="selGame"></select><span id="cLow"></span><span id="cMed"></span><span id="cHigh"></span></div>
+<script src="app.js"></script>
+<script>
+const API_BASE = 'https://' + 'api.' + 'github' + '.com/repos/Hawel179/zen-fps/contents/';
+let builds = [], fileSha = '';
+document.getElementById('ghToken').value = localStorage.getItem('zen_gh_token') || '';
+function saveToken() { localStorage.setItem('zen_gh_token', document.getElementById('ghToken').value.trim()); setStatus('Ключ сохранён!'); }
+function setStatus(msg, err) { const el = document.getElementById('status'); el.style.color = err ? '#f87171' : '#4ade80'; el.textContent = msg; }
+
+async function loadBuilds() {
+  try {
+    const r = await fetch(API_BASE + 'builds.json?t=' + Date.now());
+    const d = await r.json();
+    fileSha = d.sha;
+    builds = JSON.parse(decodeURIComponent(escape(atob(d.content.replace(/\n/g, '')))));
+    renderList();
+  } catch (e) { document.getElementById('buildsList').textContent = 'Загрузите builds.json на GitHub.'; }
+}
+
+function renderList() {
+  const box = document.getElementById('buildsList');
+  box.innerHTML = builds.map((b, i) => `<div class="item-row"><div><strong>${b.title}</strong> — <span style="color:#4ade80;font-weight:700">${b.price}</span><div style="font-size:.82rem;color:#a3a3a3">${b.tag} | Фото: ${b.img}</div></div><div style="display:flex;gap:8px"><button class="btn btn-edit" onclick="editBuild(${i})">Изменить</button><button class="btn btn-del" onclick="delBuild(${i})">Удалить</button></div></div>`).join('');
+}
+
+function editBuild(i) {
+  const b = builds[i];
+  document.getElementById('editIdx').value = i;
+  document.getElementById('formTitle').textContent = 'Редактирование: ' + b.title;
+  document.getElementById('fTitle').value = b.title; document.getElementById('fPrice').value = b.price;
+  document.getElementById('fTag').value = b.tag; document.getElementById('fGames').value = b.games;
+  document.getElementById('fLink').value = b.link; document.getElementById('fImg').value = b.img;
+  selectByText(document.getElementById('selCpu'), b.cpuPreset); updateRam();
+  selectByText(document.getElementById('selGpu'), b.gpuPreset); selectByText(document.getElementById('selRam'), b.ramPreset);
+  document.getElementById('fSpecs').value = b.specs.map(s => s[0] + ': ' + s[1]).join('\n');
+  window.scrollTo({top: 150, behavior: 'smooth'});
+}
+
+function resetForm() {
+  document.getElementById('editIdx').value = -1;
+  document.getElementById('formTitle').textContent = '2. Добавить / Редактировать сборку';
+  ['fTitle','fPrice','fGames','fLink','fImg','fSpecs'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('fTag').value = '● В наличии • Хит бюджета'; document.getElementById('fFile').value = '';
+}
+
+async function uploadImage(file, token) {
+  const path = 'image/' + Date.now() + '_' + file.name.replace(/[^a-zA-Z0-9._-]/g, '');
+  const base64 = await new Promise(res => { const r = new FileReader(); r.onload = () => res(r.result.split(',')[1]); r.readAsDataURL(file); });
+  const r = await fetch(API_BASE + path, { method: 'PUT', headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' }, body: JSON.stringify({ message: 'Upload photo', content: base64 }) });
+  if (!r.ok) throw new Error('Ошибка загрузки фото');
+  return path;
+}
+
+async function pushBuilds(token) {
+  const content = btoa(unescape(encodeURIComponent(JSON.stringify(builds, null, 2))));
+  const r = await fetch(API_BASE + 'builds.json', { method: 'PUT', headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' }, body: JSON.stringify({ message: 'Update builds', content, sha: fileSha }) });
+  if (!r.ok) throw new Error('Ошибка сохранения (проверьте токен)');
+  fileSha = (await r.json()).content.sha; renderList();
+}
+
+async function saveBuild() {
+  const token = document.getElementById('ghToken').value.trim();
+  if (!token) return setStatus('Сначала вставьте и сохраните GitHub Token!', true);
+  try {
+    setStatus('Публикация...');
+    let imgPath = document.getElementById('fImg').value.trim() || 'image/pc1.jpg';
+    if (document.getElementById('fFile').files.length > 0) imgPath = await uploadImage(document.getElementById('fFile').files[0], token);
+    const cSel = document.getElementById('selCpu'), gSel = document.getElementById('selGpu'), rSel = document.getElementById('selRam');
+    const specs = document.getElementById('fSpecs').value.split('\n').filter(l => l.includes(':')).map(l => { const idx = l.indexOf(':'); return [l.slice(0, idx).trim(), l.slice(idx + 1).trim()]; });
+    const item = { title: document.getElementById('fTitle').value.trim(), price: document.getElementById('fPrice').value.trim(), tag: document.getElementById('fTag').value.trim(), tagGray: false, games: document.getElementById('fGames').value.trim(), link: document.getElementById('fLink').value.trim() || 'https://avito.ru', img: imgPath, cpuPreset: cSel.options[cSel.selectedIndex].textContent, gpuPreset: gSel.options[gSel.selectedIndex].textContent, ramPreset: rSel.options[rSel.selectedIndex].textContent, specs };
+    const idx = parseInt(document.getElementById('editIdx').value);
+    if (idx >= 0) builds[idx] = item; else builds.push(item);
+    await pushBuilds(token); resetForm(); setStatus('Готово! Опубликовано на сайт.');
+  } catch (e) { setStatus(e.message, true); }
+}
+
+async function delBuild(i) {
+  const token = document.getElementById('ghToken').value.trim();
+  if (!token) return setStatus('Сначала вставьте GitHub Token!', true);
+  if (!confirm('Удалить «' + builds[i].title + '»?')) return;
+  try { setStatus('Удаление...'); builds.splice(i, 1); await pushBuilds(token); setStatus('Удалено!'); } catch (e) { setStatus(e.message, true); }
+}
+loadBuilds();
+</script>
+</body>
+</html>
+         }
+loadBuilds();
+</script>
+</body>
+</html>
