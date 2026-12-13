@@ -104,18 +104,5 @@
         "Windows 11 Pro + драйверы"
       ]
     ]
-  },
-  {
-    "title": "1543",
-    "price": "1",
-    "tag": "● В наличии • Хит бюджета",
-    "tagGray": false,
-    "games": "",
-    "link": "https://avito.ru",
-    "img": "image/1797153035003_2026-12-12144434.png",
-    "cpuPreset": "Ryzen 7 9800X3D",
-    "gpuPreset": "RTX 5090",
-    "ramPreset": "32 ГБ (16×2)",
-    "specs": []
   }
 ]
