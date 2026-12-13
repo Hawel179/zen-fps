@@ -178,3 +178,56 @@ function sendToMax() {
                `Имя: ${name}\n` +
                `Контакт: ${contact}\n` +
                `Услуга: ${service}\n` +
+    <script src="app.js?v=14"></script>
+<script>
+fetch('builds.json?t=' + Date.now()).then(r => r.json()).then(list => {
+  const box = document.getElementById('buildsGrid');
+  box.innerHTML = list.map(b => `
+    <div class="card card-active">
+      <div>
+        <div class="photo-box"><span>Фото сборки (${b.img})</span><img src="${b.img}" alt="${b.title}" onerror="this.style.display='none'"></div>
+        <span class="tag ${b.tagGray ? 'blue' : ''}">${b.tag}</span>
+        <h3>${b.title}</h3>
+        <span class="fps">${b.games}</span>
+        <ul class="specs">${b.specs.map(s => `<li><span>${s[0]}</span><strong>${s[1]}</strong></li>`).join('')}</ul>
+      </div>
+      <div>
+        <div class="price">${b.price}</div>
+        <div class="btn-group">
+          <a href="${b.link}" target="_blank" rel="noopener" class="btn">Купить</a>
+          <a href="#fps" class="btn btn-outline" onclick="setPresetByName('${b.cpuPreset}','${b.gpuPreset}','${b.ramPreset}')">Показать FPS</a>
+        </div>
+      </div>
+    </div>`).join('');
+});
+
+function sendToMax() {
+  const name = document.getElementById('reqName').value.trim();
+  const contact = document.getElementById('reqContact').value.trim();
+  const service = document.getElementById('reqService').value;
+  const comment = document.getElementById('reqComment').value.trim();
+  const st = document.getElementById('reqStatus');
+
+  if (!name || !contact) {
+    st.style.color = '#f87171';
+    st.textContent = 'Укажите ваше имя и контакт для связи!';
+    return;
+  }
+
+  const text = `Здравствуйте! Заявка с сайта Zen & FPS:\n` +
+               `Имя: ${name}\n` +
+               `Контакт: ${contact}\n` +
+               `Услуга: ${service}\n` +
+               `Задача: ${comment || 'без комментария'}`;
+
+  const profileUrl = 'https://' + 'max.ru/u/' + 'f9LHodD0cOK1B0Ni8THos_th38b_IrA67_i2_maywwA3uP1Qe7pRZCI9fw0';
+  const maxLink = profileUrl + '?text=' + encodeURIComponent(text);
+
+  window.open(maxLink, '_blank');
+  st.style.color = '#4ade80';
+  st.textContent = 'Открываем личный чат в MAX с вашей готовой заявкой...';
+}
+</script>
+</body>
+</html>
+
