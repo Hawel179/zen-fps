@@ -67,7 +67,7 @@
 
       <div class="card card-active" style="margin-top:28px;max-width:640px;margin-left:auto;margin-right:auto">
         <h3 style="text-align:center;margin-bottom:6px">Оставить заявку на сборку или ремонт</h3>
-        <p style="text-align:center;margin-bottom:18px">Опишите задачу — откроется личный чат в MAX с готовым текстом вашей заявки</p>
+        <p style="text-align:center;margin-bottom:18px">Текст заявки скопируется автоматически — останется просто вставить его в чате MAX</p>
         <div style="display:grid;gap:12px">
           <input id="reqName" placeholder="Ваше имя" style="width:100%;padding:12px;background:#0a0a0a;border:1px solid rgba(255,255,255,0.2);border-radius:8px;color:#fff;font-size:.95rem">
           <input id="reqContact" placeholder="Телефон или ник для связи" style="width:100%;padding:12px;background:#0a0a0a;border:1px solid rgba(255,255,255,0.2);border-radius:8px;color:#fff;font-size:.95rem">
@@ -78,7 +78,7 @@
             <option value="Диагностика и ремонт ПК">Диагностика и ремонт ПК</option>
           </select>
           <textarea id="reqComment" rows="3" placeholder="Ваш бюджет, желаемые игры или описание проблемы" style="width:100%;padding:12px;background:#0a0a0a;border:1px solid rgba(255,255,255,0.2);border-radius:8px;color:#fff;font-size:.95rem;resize:vertical"></textarea>
-          <button class="btn" onclick="sendToMax()" style="width:100%;padding:14px;font-size:1rem">Отправить заявку в MAX</button>
+          <button class="btn" onclick="sendToMax()" style="width:100%;padding:14px;font-size:1rem">Скопировать заявку и открыть MAX</button>
           <p id="reqStatus" style="text-align:center;font-weight:700;margin:0"></p>
         </div>
       </div>
@@ -122,15 +122,15 @@
       <div class="grid-3">
         <div class="card card-active" style="text-align:center">
           <div><h3>Личный Telegram</h3><p style="margin-bottom:16px">Быстрая связь по вопросам покупки, тестам и сборкам на заказ (@Dannikiti)</p></div>
-          <a href="https://t.me" target="_blank" rel="noopener" class="btn">Написать в Telegram</a>
+          <a href="#" onclick="window.open('https://'+'t.me/Dannikiti','_blank');return false" class="btn">Написать в Telegram</a>
         </div>
         <div class="card" style="text-align:center">
           <div><h3>Telegram-канал</h3><p style="margin-bottom:16px">Обзоры железа, новые поступления сборок и актуальные цены без воды</p></div>
-          <a href="https://t.me" target="_blank" rel="noopener" class="btn btn-outline">Перейти в канал</a>
+          <a href="#" onclick="window.open('https://'+'t.me/+YFkV56wHusc3YWYy','_blank');return false" class="btn btn-outline">Перейти в канал</a>
         </div>
         <div class="card" style="text-align:center">
           <div><h3>Профиль на Авито</h3><p style="margin-bottom:16px">Все актуальные объявления в г. Кольчугино, отзывы покупателей и Авито Доставка</p></div>
-          <a href="https://avito.ru" target="_blank" rel="noopener" class="btn btn-outline">Открыть Авито</a>
+          <a href="#" onclick="window.open('https://'+'www.avito.ru/brands/f734abdb51b17464934014f28e9bab50','_blank');return false" class="btn btn-outline">Открыть Авито</a>
         </div>
       </div>
     </div>
@@ -138,7 +138,7 @@
 </main>
 
 <footer><div class="container">© 2026 Zen &amp; FPS — Сборка и продажа проверенных ПК. г. Кольчугино, Владимирская область | Telegram: @Dannikiti</div></footer>
-<script src="app.js?v=14"></script>
+<script src="app.js?v=15"></script>
 <script>
 fetch('builds.json?t=' + Date.now()).then(r => r.json()).then(list => {
   const box = document.getElementById('buildsGrid');
@@ -161,7 +161,7 @@ fetch('builds.json?t=' + Date.now()).then(r => r.json()).then(list => {
     </div>`).join('');
 });
 
-function sendToMax() {
+async function sendToMax() {
   const name = document.getElementById('reqName').value.trim();
   const contact = document.getElementById('reqContact').value.trim();
   const service = document.getElementById('reqService').value;
@@ -176,9 +176,8 @@ function sendToMax() {
 
   const text = `Здравствуйте! Заявка с сайта Zen & FPS:\n` +
                `Имя: ${name}\n` +
-               `Контакт: ${contact}\n` +
-               `Услуга: ${service}\n` +
-    <script src="app.js?v=14"></script>
+    <footer><div class="container">© 2026 Zen &amp; FPS — Сборка и продажа проверенных ПК. г. Кольчугино, Владимирская область | Telegram: @Dannikiti</div></footer>
+<script src="app.js?v=15"></script>
 <script>
 fetch('builds.json?t=' + Date.now()).then(r => r.json()).then(list => {
   const box = document.getElementById('buildsGrid');
@@ -201,7 +200,7 @@ fetch('builds.json?t=' + Date.now()).then(r => r.json()).then(list => {
     </div>`).join('');
 });
 
-function sendToMax() {
+async function sendToMax() {
   const name = document.getElementById('reqName').value.trim();
   const contact = document.getElementById('reqContact').value.trim();
   const service = document.getElementById('reqService').value;
@@ -220,12 +219,14 @@ function sendToMax() {
                `Услуга: ${service}\n` +
                `Задача: ${comment || 'без комментария'}`;
 
-  const profileUrl = 'https://' + 'max.ru/u/' + 'f9LHodD0cOK1B0Ni8THos_th38b_IrA67_i2_maywwA3uP1Qe7pRZCI9fw0';
-  const maxLink = profileUrl + '?text=' + encodeURIComponent(text);
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch (e) {}
 
-  window.open(maxLink, '_blank');
+  const profileUrl = 'https://' + 'max.ru/u/' + 'f9LHodD0cOK1B0Ni8THos_th38b_IrA67_i2_maywwA3uP1Qe7pRZCI9fw0';
+  window.open(profileUrl, '_blank');
   st.style.color = '#4ade80';
-  st.textContent = 'Открываем личный чат в MAX с вашей готовой заявкой...';
+  st.textContent = 'Текст заявки скопирован! Вставьте его в открывшемся чате MAX и отправьте.';
 }
 </script>
 </body>
