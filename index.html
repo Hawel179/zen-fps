@@ -67,7 +67,7 @@
 
       <div class="card card-active" style="margin-top:28px;max-width:640px;margin-left:auto;margin-right:auto">
         <h3 style="text-align:center;margin-bottom:6px">Оставить заявку на сборку или ремонт</h3>
-        <p style="text-align:center;margin-bottom:18px">Текст заявки скопируется автоматически — останется просто вставить его в чате MAX</p>
+        <p style="text-align:center;margin-bottom:18px">Текст заявки сразу подставится в MAX — выберите получателя и нажмите «Отправить»</p>
         <div style="display:grid;gap:12px">
           <input id="reqName" placeholder="Ваше имя" style="width:100%;padding:12px;background:#0a0a0a;border:1px solid rgba(255,255,255,0.2);border-radius:8px;color:#fff;font-size:.95rem">
           <input id="reqContact" placeholder="Телефон или ник для связи" style="width:100%;padding:12px;background:#0a0a0a;border:1px solid rgba(255,255,255,0.2);border-radius:8px;color:#fff;font-size:.95rem">
@@ -78,7 +78,7 @@
             <option value="Диагностика и ремонт ПК">Диагностика и ремонт ПК</option>
           </select>
           <textarea id="reqComment" rows="3" placeholder="Ваш бюджет, желаемые игры или описание проблемы" style="width:100%;padding:12px;background:#0a0a0a;border:1px solid rgba(255,255,255,0.2);border-radius:8px;color:#fff;font-size:.95rem;resize:vertical"></textarea>
-          <button class="btn" onclick="sendToMax()" style="width:100%;padding:14px;font-size:1rem">Скопировать заявку и открыть MAX</button>
+          <button class="btn" onclick="sendToMax()" style="width:100%;padding:14px;font-size:1rem">Отправить заявку в MAX</button>
           <p id="reqStatus" style="text-align:center;font-weight:700;margin:0"></p>
         </div>
       </div>
@@ -138,7 +138,7 @@
 </main>
 
 <footer><div class="container">© 2026 Zen &amp; FPS — Сборка и продажа проверенных ПК. г. Кольчугино, Владимирская область | Telegram: @Dannikiti</div></footer>
-<script src="app.js?v=15"></script>
+<script src="app.js?v=16"></script>
 <script>
 fetch('builds.json?t=' + Date.now()).then(r => r.json()).then(list => {
   const box = document.getElementById('buildsGrid');
@@ -161,7 +161,7 @@ fetch('builds.json?t=' + Date.now()).then(r => r.json()).then(list => {
     </div>`).join('');
 });
 
-async function sendToMax() {
+function sendToMax() {
   const name = document.getElementById('reqName').value.trim();
   const contact = document.getElementById('reqContact').value.trim();
   const service = document.getElementById('reqService').value;
@@ -176,8 +176,9 @@ async function sendToMax() {
 
   const text = `Здравствуйте! Заявка с сайта Zen & FPS:\n` +
                `Имя: ${name}\n` +
+               `Контакт: ${contact}\n` +
     <footer><div class="container">© 2026 Zen &amp; FPS — Сборка и продажа проверенных ПК. г. Кольчугино, Владимирская область | Telegram: @Dannikiti</div></footer>
-<script src="app.js?v=15"></script>
+<script src="app.js?v=16"></script>
 <script>
 fetch('builds.json?t=' + Date.now()).then(r => r.json()).then(list => {
   const box = document.getElementById('buildsGrid');
@@ -200,7 +201,7 @@ fetch('builds.json?t=' + Date.now()).then(r => r.json()).then(list => {
     </div>`).join('');
 });
 
-async function sendToMax() {
+function sendToMax() {
   const name = document.getElementById('reqName').value.trim();
   const contact = document.getElementById('reqContact').value.trim();
   const service = document.getElementById('reqService').value;
@@ -219,14 +220,10 @@ async function sendToMax() {
                `Услуга: ${service}\n` +
                `Задача: ${comment || 'без комментария'}`;
 
-  try {
-    await navigator.clipboard.writeText(text);
-  } catch (e) {}
-
-  const profileUrl = 'https://' + 'max.ru/u/' + 'f9LHodD0cOK1B0Ni8THos_th38b_IrA67_i2_maywwA3uP1Qe7pRZCI9fw0';
-  window.open(profileUrl, '_blank');
+  const shareUrl = 'https://' + 'max.ru/:share?text=' + encodeURIComponent(text);
+  window.open(shareUrl, '_blank');
   st.style.color = '#4ade80';
-  st.textContent = 'Текст заявки скопирован! Вставьте его в открывшемся чате MAX и отправьте.';
+  st.textContent = 'Открываем MAX с готовым текстом заявки...';
 }
 </script>
 </body>
