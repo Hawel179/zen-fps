@@ -202,3 +202,199 @@ async function sendToMax() {
 </script>
 </body>
 </html>
+<script src="app.js?v=12"></script>
+<script>
+fetch('builds.json?t=' + Date.now()).then(r => r.json()).then(list => {
+  const box = document.getElementById('buildsGrid');
+  box.innerHTML = list.map(b => `
+    <div class="card card-active">
+      <div>
+        <div class="photo-box"><span>Фото сборки (${b.img})</span><img src="${b.img}" alt="${b.title}" onerror="this.style.display='none'"></div>
+        <span class="tag ${b.tagGray ? 'blue' : ''}">${b.tag}</span>
+        <h3>${b.title}</h3>
+        <span class="fps">${b.games}</span>
+        <ul class="specs">${b.specs.map(s => `<li><span>${s[0]}</span><strong>${s[1]}</strong></li>`).join('')}</ul>
+      </div>
+      <div>
+        <div class="price">${b.price}</div>
+        <div class="btn-group">
+          <a href="${b.link}" target="_blank" rel="noopener" class="btn">Купить</a>
+          <a href="#fps" class="btn btn-outline" onclick="setPresetByName('${b.cpuPreset}','${b.gpuPreset}','${b.ramPreset}')">Показать FPS</a>
+        </div>
+      </div>
+    </div>`).join('');
+});
+
+async function sendToMax() {
+  const name = document.getElementById('reqName').value.trim();
+  const contact = document.getElementById('reqContact').value.trim();
+  const service = document.getElementById('reqService').value;
+  const comment = document.getElementById('reqComment').value.trim();
+  const st = document.getElementById('reqStatus');
+  const btn = document.getElementById('reqBtn');
+
+  if (!name || !contact) {
+    st.style.color = '#f87171';
+    st.textContent = 'Укажите ваше имя и контакт для связи!';
+    return;
+  }
+
+  btn.disabled = true;
+  st.style.color = '#a3a3a3';
+  st.textContent = 'Отправка заявки...';
+
+  try {
+    const fd = new FormData();
+    fd.append('name', name);
+    fd.append('contact', contact);
+    fd.append('service', service);
+    fd.append('message', comment || 'без комментария');
+
+    const whUrl = 'https://' + 'h.albato.' + 'ru/wh/38/1lf1pnf/vjPI8Im7Sx9Wp3KDQ6ClfPvwMS5i2stPkv17Pj5yyvM/';
+    await fetch(whUrl, { method: 'POST', mode: 'no-cors', body: fd });
+
+    st.style.color = '#4ade80';
+    st.textContent = 'Заявка отправлена! Скоро свяжусь с вами.';
+    document.getElementById('reqName').value = '';
+    document.getElementById('reqContact').value = '';
+    document.getElementById('reqComment').value = '';
+  } catch (e) {
+    st.style.color = '#f87171';
+    st.textContent = 'Не удалось отправить. Напишите напрямую в Telegram @Dannikiti.';
+  }
+  btn.disabled = false;
+}
+</script>
+</body>
+</html>
+<script src="app.js?v=12"></script>
+<script>
+fetch('builds.json?t=' + Date.now()).then(r => r.json()).then(list => {
+  const box = document.getElementById('buildsGrid');
+  box.innerHTML = list.map(b => `
+    <div class="card card-active">
+      <div>
+        <div class="photo-box"><span>Фото сборки (${b.img})</span><img src="${b.img}" alt="${b.title}" onerror="this.style.display='none'"></div>
+        <span class="tag ${b.tagGray ? 'blue' : ''}">${b.tag}</span>
+        <h3>${b.title}</h3>
+        <span class="fps">${b.games}</span>
+        <ul class="specs">${b.specs.map(s => `<li><span>${s[0]}</span><strong>${s[1]}</strong></li>`).join('')}</ul>
+      </div>
+      <div>
+        <div class="price">${b.price}</div>
+        <div class="btn-group">
+          <a href="${b.link}" target="_blank" rel="noopener" class="btn">Купить</a>
+          <a href="#fps" class="btn btn-outline" onclick="setPresetByName('${b.cpuPreset}','${b.gpuPreset}','${b.ramPreset}')">Показать FPS</a>
+        </div>
+      </div>
+    </div>`).join('');
+});
+
+async function sendToMax() {
+  const name = document.getElementById('reqName').value.trim();
+  const contact = document.getElementById('reqContact').value.trim();
+  const service = document.getElementById('reqService').value;
+  const comment = document.getElementById('reqComment').value.trim();
+  const st = document.getElementById('reqStatus');
+  const btn = document.getElementById('reqBtn');
+
+  if (!name || !contact) {
+    st.style.color = '#f87171';
+    st.textContent = 'Укажите ваше имя и контакт для связи!';
+    return;
+  }
+
+  btn.disabled = true;
+  st.style.color = '#a3a3a3';
+  st.textContent = 'Отправка заявки...';
+
+  try {
+    const fd = new FormData();
+    fd.append('name', name);
+    fd.append('contact', contact);
+    fd.append('service', service);
+    fd.append('message', comment || 'без комментария');
+
+    const whUrl = 'https://' + 'h.albato.' + 'ru/wh/38/1lf1pnf/vjPI8Im7Sx9Wp3KDQ6ClfPvwMS5i2stPkv17Pj5yyvM/';
+    await fetch(whUrl, { method: 'POST', mode: 'no-cors', body: fd });
+
+    st.style.color = '#4ade80';
+    st.textContent = 'Заявка отправлена! Скоро свяжусь с вами.';
+    document.getElementById('reqName').value = '';
+    document.getElementById('reqContact').value = '';
+    document.getElementById('reqComment').value = '';
+  } catch (e) {
+    st.style.color = '#f87171';
+    st.textContent = 'Не удалось отправить. Напишите напрямую в Telegram @Dannikiti.';
+  }
+  btn.disabled = false;
+}
+</script>
+</body>
+</html>
+<script src="app.js?v=12"></script>
+<script>
+fetch('builds.json?t=' + Date.now()).then(r => r.json()).then(list => {
+  const box = document.getElementById('buildsGrid');
+  box.innerHTML = list.map(b => `
+    <div class="card card-active">
+      <div>
+        <div class="photo-box"><span>Фото сборки (${b.img})</span><img src="${b.img}" alt="${b.title}" onerror="this.style.display='none'"></div>
+        <span class="tag ${b.tagGray ? 'blue' : ''}">${b.tag}</span>
+        <h3>${b.title}</h3>
+        <span class="fps">${b.games}</span>
+        <ul class="specs">${b.specs.map(s => `<li><span>${s[0]}</span><strong>${s[1]}</strong></li>`).join('')}</ul>
+      </div>
+      <div>
+        <div class="price">${b.price}</div>
+        <div class="btn-group">
+          <a href="${b.link}" target="_blank" rel="noopener" class="btn">Купить</a>
+          <a href="#fps" class="btn btn-outline" onclick="setPresetByName('${b.cpuPreset}','${b.gpuPreset}','${b.ramPreset}')">Показать FPS</a>
+        </div>
+      </div>
+    </div>`).join('');
+});
+
+async function sendToMax() {
+  const name = document.getElementById('reqName').value.trim();
+  const contact = document.getElementById('reqContact').value.trim();
+  const service = document.getElementById('reqService').value;
+  const comment = document.getElementById('reqComment').value.trim();
+  const st = document.getElementById('reqStatus');
+  const btn = document.getElementById('reqBtn');
+
+  if (!name || !contact) {
+    st.style.color = '#f87171';
+    st.textContent = 'Укажите ваше имя и контакт для связи!';
+    return;
+  }
+
+  btn.disabled = true;
+  st.style.color = '#a3a3a3';
+  st.textContent = 'Отправка заявки...';
+
+  try {
+    const fd = new FormData();
+    fd.append('name', name);
+    fd.append('contact', contact);
+    fd.append('service', service);
+    fd.append('message', comment || 'без комментария');
+
+    const whUrl = 'https://' + 'h.albato.' + 'ru/wh/38/1lf1pnf/vjPI8Im7Sx9Wp3KDQ6ClfPvwMS5i2stPkv17Pj5yyvM/';
+    await fetch(whUrl, { method: 'POST', mode: 'no-cors', body: fd });
+
+    st.style.color = '#4ade80';
+    st.textContent = 'Заявка отправлена! Скоро свяжусь с вами.';
+    document.getElementById('reqName').value = '';
+    document.getElementById('reqContact').value = '';
+    document.getElementById('reqComment').value = '';
+  } catch (e) {
+    st.style.color = '#f87171';
+    st.textContent = 'Не удалось отправить. Напишите напрямую в Telegram @Dannikiti.';
+  }
+  btn.disabled = false;
+}
+</script>
+</body>
+</html>
+
