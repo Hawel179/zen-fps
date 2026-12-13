@@ -101,3 +101,32 @@ fillGroups(document.getElementById('selGpu'), gpuRaw, 'GTX 1060 6GB', false);
 const gEl = document.getElementById('selGame');
 allGames.forEach((x, i) => { const o = document.createElement('option'); o.value = i; o.textContent = x[0]; gEl.appendChild(o); });
 calcFps();
+      tr.appendChild(td);
+    });
+    tb.appendChild(tr);
+  });
+  const cg = allGames[parseInt(document.getElementById('selGame').value || 0)];
+  document.getElementById('cLow').textContent = Math.round(cg[1]*kLow) + ' FPS';
+  document.getElementById('cMed').textContent = Math.round(cg[2]*kMed) + ' FPS';
+  document.getElementById('cHigh').textContent = Math.round(cg[3]*kHigh) + ' FPS';
+}
+
+function selectByText(el, text) {
+  for (let i = 0; i < el.options.length; i++) {
+    if (el.options[i].textContent === text) { el.selectedIndex = i; return; }
+  }
+}
+
+function setPresetByName(c, g, r) {
+  selectByText(document.getElementById('selCpu'), c);
+  updateRam();
+  selectByText(document.getElementById('selGpu'), g);
+  selectByText(document.getElementById('selRam'), r);
+  calcFps();
+}
+
+fillGroups(document.getElementById('selCpu'), cpuRaw, 'i5-3550', true);
+fillGroups(document.getElementById('selGpu'), gpuRaw, 'GTX 1060 6GB', false);
+const gEl = document.getElementById('selGame');
+allGames.forEach((x, i) => { const o = document.createElement('option'); o.value = i; o.textContent = x[0]; gEl.appendChild(o); });
+calcFps();
