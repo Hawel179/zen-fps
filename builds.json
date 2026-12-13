@@ -104,18 +104,5 @@
         "Windows 11 Pro + драйверы"
       ]
     ]
-  },
-  {
-    "title": "12",
-    "price": "1",
-    "tag": "● В наличии • Готов к работе",
-    "tagGray": false,
-    "games": "CS2 • Dota 2 • Мир Танков • Full HD",
-    "link": "https://avito.ru",
-    "img": "image/1797153686299_1c18rkr33l68ko8m9gp17qucejxxjexr.jpg",
-    "cpuPreset": "i5-3550",
-    "gpuPreset": "GTX 1060 6GB",
-    "ramPreset": "16 ГБ (8×2)",
-    "specs": []
   }
 ]
