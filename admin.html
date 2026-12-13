@@ -9,11 +9,12 @@
     .adm-wrap { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
     .adm-box { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 24px; }
     .adm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .adm-box input, .adm-box select, .adm-box textarea { width: 100%; padding: 10px 12px; background: #0a0a0a; border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; color: #fff; font-size: .95rem; margin-top: 4px; }
+    .adm-box input, .adm-box select { width: 100%; padding: 10px 12px; background: #0a0a0a; border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; color: #fff; font-size: .95rem; margin-top: 4px; }
     .adm-box label { font-size: .85rem; color: var(--muted); display: block; }
     .item-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 10px; background: rgba(0,0,0,0.5); flex-wrap: wrap; }
     .btn-del { background: #dc2626; border-color: #dc2626; color: #fff; padding: 8px 12px; }
     .btn-edit { background: #2563eb; border-color: #2563eb; color: #fff; padding: 8px 12px; }
+    .preview-box { margin-top: 16px; background: #050505; border: 1px solid var(--border); border-radius: 12px; padding: 16px; max-width: 440px; }
     #status { margin-top: 12px; font-weight: 700; color: #4ade80; }
     @media (max-width: 720px) { .adm-grid { grid-template-columns: 1fr; } }
   </style>
@@ -45,11 +46,24 @@
       <div><label>Процессор для теста FPS</label><select id="selCpu"></select></div>
       <div><label>Видеокарта для теста FPS</label><select id="selGpu"></select></div>
       <div><label>ОЗУ для теста FPS</label><select id="selRam"></select></div>
-      <div style="grid-column:1/-1"><label>Характеристики (Название: Значение с новой строки)</label>
-        <textarea id="fSpecs" rows="5" placeholder="Процессор: Intel Core i5-4590 (4 ядра)&#10;Видеокарта: NVIDIA GTX 1070 8GB&#10;Память: 16 ГБ DDR3 (двухканал)"></textarea>
-      </div>
     </div>
-    <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+
+    <h4 style="margin:20px 0 10px;color:#fff">Характеристики (каждая комплектующая в своей строке):</h4>
+    <div class="adm-grid">
+      <div><label>Процессор</label><input id="sCpu" oninput="updatePreview()" placeholder="Intel Core i5-3570 (4 ядра)"></div>
+      <div><label>Видеокарта</label><input id="sGpu" oninput="updatePreview()" placeholder="NVIDIA GTX 1060 6GB"></div>
+      <div><label>Память</label><input id="sRam" oninput="updatePreview()" placeholder="16 ГБ DDR3 (двухканал)"></div>
+      <div><label>Накопители</label><input id="sSsd" oninput="updatePreview()" placeholder="SSD 128 ГБ + HDD 500 ГБ"></div>
+      <div><label>Корпус</label><input id="sCase" oninput="updatePreview()" placeholder="CDR Black Mesh (2×RGB кулера)"></div>
+      <div><label>Система</label><input id="sOs" oninput="updatePreview()" value="Windows 11 Pro + драйверы"></div>
+    </div>
+
+    <div class="preview-box">
+      <div style="font-size:.78rem;color:var(--muted);margin-bottom:8px">Предпросмотр на сайте:</div>
+      <ul class="specs" id="specsPreview"></ul>
+    </div>
+
+    <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
       <button class="btn" onclick="saveBuild()">Сохранить и опубликовать на сайт</button>
       <button class="btn btn-outline" onclick="resetForm()">Очистить форму / Новые теги</button>
     </div>
@@ -65,7 +79,19 @@
 const API_BASE = 'https://' + 'api.' + 'github' + '.com/repos/Hawel179/zen-fps/contents/';
 const randTags = ['● В наличии • Хит бюджета','● В наличии • Оптимальный выбор','● В наличии • Мощный Full HD','● В наличии • Топ за свои деньги','● В наличии • Проверен в играх','● В наличии • Готов к работе','● В наличии • Сборка недели','● В наличии • Гарантия 3 мес.'];
 const randGames = ['CS2 • GTA V • Ведьмак 3 • Full HD','Cyberpunk 2077 • RDR 2 • CS2 • Высокие','CS2 • Dota 2 • Мир Танков • Full HD','Rust • GTA V • Fortnite • Full HD','Atomic Heart • Ведьмак 3 • CS2 • Full HD','Warzone • PUBG • Apex Legends • Full HD','Forza Horizon 5 • GTA V • CS2 • Высокие'];
+const specFields = [['Процессор','sCpu'],['Видеокарта','sGpu'],['Память','sRam'],['Накопители','sSsd'],['Корпус','sCase'],['Система','sOs']];
 let builds = [], fileSha = '';
+
+function getSpecsArray() {
+  return specFields.map(([label, id]) => [label, document.getElementById(id).value.trim()]).filter(x => x[1] !== '');
+}
+
+function updatePreview() {
+  const list = getSpecsArray();
+  document.getElementById('specsPreview').innerHTML = list.length
+    ? list.map(s => `<li><span>${s[0]}</span><strong>${s[1]}</strong></li>`).join('')
+    : '<li style="color:#666">Заполните поля выше, чтобы увидеть предпросмотр</li>';
+}
 
 function setRandomFields() {
   document.getElementById('fTag').value = randTags[Math.floor(Math.random() * randTags.length)];
@@ -100,16 +126,21 @@ function editBuild(i) {
   document.getElementById('fLink').value = b.link; document.getElementById('fImg').value = b.img;
   selectByText(document.getElementById('selCpu'), b.cpuPreset); updateRam();
   selectByText(document.getElementById('selGpu'), b.gpuPreset); selectByText(document.getElementById('selRam'), b.ramPreset);
-  document.getElementById('fSpecs').value = b.specs.map(s => s[0] + ': ' + s[1]).join('\n');
+  specFields.forEach(([label, id]) => {
+    const found = b.specs.find(s => s[0].toLowerCase().startsWith(label.toLowerCase().slice(0, 5)));
+    document.getElementById(id).value = found ? found[1] : '';
+  });
+  updatePreview();
   window.scrollTo({top: 150, behavior: 'smooth'});
 }
 
 function resetForm() {
   document.getElementById('editIdx').value = -1;
   document.getElementById('formTitle').textContent = '2. Добавить / Редактировать сборку';
-  ['fTitle','fPrice','fLink','fImg','fSpecs'].forEach(id => document.getElementById(id).value = '');
+  ['fTitle','fPrice','fLink','fImg','sCpu','sGpu','sRam','sSsd','sCase'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('sOs').value = 'Windows 11 Pro + драйверы';
   document.getElementById('fFile').value = '';
-  setRandomFields();
+  setRandomFields(); updatePreview();
 }
 
 async function uploadImage(file, token) {
@@ -135,8 +166,7 @@ async function saveBuild() {
     let imgPath = document.getElementById('fImg').value.trim() || 'image/pc1.jpg';
     if (document.getElementById('fFile').files.length > 0) imgPath = await uploadImage(document.getElementById('fFile').files[0], token);
     const cSel = document.getElementById('selCpu'), gSel = document.getElementById('selGpu'), rSel = document.getElementById('selRam');
-    const specs = document.getElementById('fSpecs').value.split('\n').filter(l => l.includes(':')).map(l => { const idx = l.indexOf(':'); return [l.slice(0, idx).trim(), l.slice(idx + 1).trim()]; });
-    const item = { title: document.getElementById('fTitle').value.trim(), price: document.getElementById('fPrice').value.trim(), tag: document.getElementById('fTag').value.trim(), tagGray: false, games: document.getElementById('fGames').value.trim(), link: document.getElementById('fLink').value.trim() || 'https://avito.ru', img: imgPath, cpuPreset: cSel.options[cSel.selectedIndex].textContent, gpuPreset: gSel.options[gSel.selectedIndex].textContent, ramPreset: rSel.options[rSel.selectedIndex].textContent, specs };
+    const item = { title: document.getElementById('fTitle').value.trim(), price: document.getElementById('fPrice').value.trim(), tag: document.getElementById('fTag').value.trim(), tagGray: false, games: document.getElementById('fGames').value.trim(), link: document.getElementById('fLink').value.trim() || 'https://avito.ru', img: imgPath, cpuPreset: cSel.options[cSel.selectedIndex].textContent, gpuPreset: gSel.options[gSel.selectedIndex].textContent, ramPreset: rSel.options[rSel.selectedIndex].textContent, specs: getSpecsArray() };
     const idx = parseInt(document.getElementById('editIdx').value);
     if (idx >= 0) builds[idx] = item; else builds.push(item);
     await pushBuilds(token); resetForm(); setStatus('Готово! Опубликовано на сайт.');
@@ -151,6 +181,7 @@ async function delBuild(i) {
 }
 
 setRandomFields();
+updatePreview();
 loadBuilds();
 </script>
 </body>
