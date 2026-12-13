@@ -1,0 +1,60 @@
+[
+  {
+    "title": "GTX 1060 Optimal",
+    "tag": "● В наличии • Хит бюджета",
+    "tagGray": false,
+    "games": "CS2 • GTA V • Ведьмак 3 • Full HD",
+    "img": "image/pc1.jpg",
+    "price": "19 990 ₽",
+    "link": "https://avito.ru/kolchugino/nastolnye_kompyutery/igrovoy_pk_gtx_1060_6gb_8246763577",
+    "cpuPreset": "i5-3570",
+    "gpuPreset": "GTX 1060 6GB",
+    "ramPreset": "16 ГБ (8×2)",
+    "specs": [
+      ["Процессор", "Intel Core i5-3570 (4 ядра)"],
+      ["Видеокарта", "NVIDIA GTX 1060 6GB"],
+      ["Память", "16 ГБ DDR3 (двухканал)"],
+      ["Накопители", "SSD 128 ГБ + HDD 500 ГБ"],
+      ["Корпус", "CDR Black Mesh (2×RGB кулера)"],
+      ["Система", "Windows 11 Pro + драйверы"]
+    ]
+  },
+  {
+    "title": "GTX 1070 Gaming",
+    "tag": "● В наличии • Мощный Full HD",
+    "tagGray": false,
+    "games": "Cyberpunk 2077 • RDR 2 • CS2 • Высокие",
+    "img": "image/pc2.jpg",
+    "price": "24 990 ₽",
+    "link": "https://avito.ru/kolchugino/nastolnye_kompyutery/igrovoy_pk_gtx_1070_8527328007",
+    "cpuPreset": "i5-4590",
+    "gpuPreset": "GTX 1070 8GB",
+    "ramPreset": "16 ГБ (8×2)",
+    "specs": [
+      ["Процессор", "Intel Core i5-4590 (4 ядра)"],
+      ["Видеокарта", "NVIDIA GTX 1070 8GB"],
+      ["Память", "16 ГБ DDR3 (двухканал)"],
+      ["Накопитель", "SSD 256 ГБ"],
+      ["Система", "Windows 11 Pro + драйверы"]
+    ]
+  },
+  {
+    "title": "1660S 6gb Gaming",
+    "tag": "● В наличии • Оптимальный выбор",
+    "tagGray": false,
+    "games": "CS2 • GTA V • Cyberpunk 2077 • Full HD",
+    "img": "image/pc4.jpg",
+    "price": "29 990 ₽",
+    "link": "https://avito.ru/brands/f734abdb51b17464934014f28e9bab50",
+    "cpuPreset": "Ryzen 3 2200G",
+    "gpuPreset": "GTX 1660 Super 6GB",
+    "ramPreset": "16 ГБ (8×2)",
+    "specs": [
+      ["Процессор", "AMD Ryzen 3 2200G (4 ядра)"],
+      ["Видеокарта", "NVIDIA 1660S 6 ГБ"],
+      ["Память", "16 ГБ DDR4 (двухканал)"],
+      ["Накопитель", "SSD 512 ГБ"],
+      ["Система", "Windows 11 Pro + драйверы"]
+    ]
+  }
+]
