@@ -65,7 +65,7 @@
         <div class="card"><h3>Чистка и установка Windows</h3><p>Полная профилактика от пыли, замена термоинтерфейсов, установка чистой Windows 11 Pro, драйверов и программ.</p></div>
       </div>
 
-      <div class="card card-active" style="margin-top:26px;max-width:640px;margin-left:auto;margin-right:auto">
+      <div class="card card-active" style="margin-top:28px;max-width:640px;margin-left:auto;margin-right:auto">
         <h3 style="text-align:center;margin-bottom:6px">Оставить заявку на сборку или ремонт</h3>
         <p style="text-align:center;margin-bottom:18px">Опишите задачу — свяжусь с вами в MAX, Telegram или по телефону</p>
         <div style="display:grid;gap:12px">
@@ -84,7 +84,6 @@
       </div>
     </div>
   </section>
-
   <section id="fps">
     <div class="container">
       <h2 class="section-title">Показатели FPS в играх</h2>
@@ -138,7 +137,7 @@
 </main>
 
 <footer><div class="container">© 2026 Zen &amp; FPS — Сборка и продажа проверенных ПК. г. Кольчугино, Владимирская область | Telegram: @Dannikiti</div></footer>
-<script src="app.js?v=11"></script>
+<script src="app.js?v=12"></script>
 <script>
 fetch('builds.json?t=' + Date.now()).then(r => r.json()).then(list => {
   const box = document.getElementById('buildsGrid');
@@ -161,9 +160,6 @@ fetch('builds.json?t=' + Date.now()).then(r => r.json()).then(list => {
     </div>`).join('');
 });
 
-const MAX_BOT_TOKEN = 'f9LHodD0cOIMxK3DGpHRhGiI21217f3QFdnuWlNbNCJYVmVcpcXZbiwS8FNWs5D9apVUWCDI8HFgb5AIfWD3';
-const MAX_USER_ID = 154266331;
-
 async function sendToMax() {
   const name = document.getElementById('reqName').value.trim();
   const contact = document.getElementById('reqContact').value.trim();
@@ -178,3 +174,31 @@ async function sendToMax() {
     return;
   }
 
+  btn.disabled = true;
+  st.style.color = '#a3a3a3';
+  st.textContent = 'Отправка заявки...';
+
+  try {
+    const fd = new FormData();
+    fd.append('name', name);
+    fd.append('contact', contact);
+    fd.append('service', service);
+    fd.append('message', comment || 'без комментария');
+
+    const whUrl = 'https://' + 'h.albato.' + 'ru/wh/38/1lf1pnf/vjPI8Im7Sx9Wp3KDQ6ClfPvwMS5i2stPkv17Pj5yyvM/';
+    await fetch(whUrl, { method: 'POST', mode: 'no-cors', body: fd });
+
+    st.style.color = '#4ade80';
+    st.textContent = 'Заявка отправлена! Скоро свяжусь с вами.';
+    document.getElementById('reqName').value = '';
+    document.getElementById('reqContact').value = '';
+    document.getElementById('reqComment').value = '';
+  } catch (e) {
+    st.style.color = '#f87171';
+    st.textContent = 'Не удалось отправить. Напишите напрямую в Telegram @Dannikiti.';
+  }
+  btn.disabled = false;
+}
+</script>
+</body>
+</html>
