@@ -14,7 +14,7 @@
     <ul class="nav-links">
       <li><a href="#builds">Готовые ПК</a></li>
       <li><a href="#quality">Проверка и гарантия</a></li>
-      <li><a href="#services">Услуги</a></li>
+      <li><a href="#services">Услуги и заявка</a></li>
       <li><a href="#fps">Тест FPS</a></li>
       <li><a href="#contacts">Контакты</a></li>
     </ul>
@@ -63,6 +63,23 @@
         <div class="card"><h3>Подбор на вторичном рынке</h3><p>Помогу выжать максимум из минимального бюджета, проверю видеокарту, процессор и плату перед покупкой.</p></div>
         <div class="card"><h3>Апгрейд старого ПК</h3><p>Подберу процессор, добавлю оперативную память и SSD, заменю видеокарту и блок питания без лишних затрат.</p></div>
         <div class="card"><h3>Чистка и установка Windows</h3><p>Полная профилактика от пыли, замена термоинтерфейсов, установка чистой Windows 11 Pro, драйверов и программ.</p></div>
+      </div>
+
+      <div class="card card-active" style="margin-top:26px;max-width:640px;margin-left:auto;margin-right:auto">
+        <h3 style="text-align:center;margin-bottom:6px">Оставить заявку на сборку или ремонт</h3>
+        <p style="text-align:center;margin-bottom:18px">Опишите задачу — свяжусь с вами в MAX, Telegram или по телефону</p>
+        <form action="https://formspree.io" method="POST" style="display:grid;gap:12px">
+          <input name="name" required placeholder="Ваше имя" style="width:100%;padding:12px;background:#0a0a0a;border:1px solid rgba(255,255,255,0.2);border-radius:8px;color:#fff;font-size:.95rem">
+          <input name="contact" required placeholder="Телефон, MAX или Telegram для связи" style="width:100%;padding:12px;background:#0a0a0a;border:1px solid rgba(255,255,255,0.2);border-radius:8px;color:#fff;font-size:.95rem">
+          <select name="service" style="width:100%;padding:12px;background:#0a0a0a;border:1px solid rgba(255,255,255,0.2);border-radius:8px;color:#fff;font-size:.95rem">
+            <option value="Сборка ПК под ключ">Сборка ПК под ключ</option>
+            <option value="Апгрейд и подбор комплектующих">Апгрейд и подбор комплектующих</option>
+            <option value="Чистка и замена термопасты">Чистка от пыли и замена термопасты</option>
+            <option value="Диагностика и ремонт ПК">Диагностика и ремонт ПК</option>
+          </select>
+          <textarea name="message" rows="3" placeholder="Ваш бюджет, желаемые игры или описание проблемы" style="width:100%;padding:12px;background:#0a0a0a;border:1px solid rgba(255,255,255,0.2);border-radius:8px;color:#fff;font-size:.95rem;resize:vertical"></textarea>
+          <button type="submit" class="btn" style="width:100%;padding:14px;font-size:1rem">Отправить заявку</button>
+        </form>
       </div>
     </div>
   </section>
