@@ -38,79 +38,7 @@
     <div class="container">
       <h2 class="section-title">Готовые сборки и конфигурации</h2>
       <p class="section-sub">Оптимальное соотношение цены и производительности — всё настроено и готово к играм</p>
-      <div class="grid-3">
-
-        <div class="card card-active">
-          <div>
-            <div class="photo-box"><span>Фото сборки (image/pc1.jpg)</span><img src="image/pc1.jpg" alt="Сборка GTX 1060"></div>
-            <span class="tag">● В наличии • Хит бюджета</span>
-            <h3>GTX 1060 Optimal</h3>
-            <span class="fps">CS2 • GTA V • Ведьмак 3 • Full HD</span>
-            <ul class="specs">
-              <li><span>Процессор</span><strong>Intel Core i5-3570 (4 ядра)</strong></li>
-              <li><span>Видеокарта</span><strong>NVIDIA GTX 1060 6GB </strong></li>
-              <li><span>Память</span><strong>16 ГБ DDR3 (двухканал)</strong></li>
-              <li><span>Накопители</span><strong>SSD 128 ГБ + HDD 500 ГБ</strong></li>
-              <li><span>Корпус</span><strong>CDR Black Mesh (2×RGB кулера)</strong></li>
-              <li><span>Система</span><strong>Windows 11 Pro + драйверы</strong></li>
-            </ul>
-          </div>
-          <div>
-            <div class="price">19 990 ₽</div>
-            <div class="btn-group">
-              <a href="https://avito.ru/kolchugino/nastolnye_kompyutery/igrovoy_pk_gtx_1060_6gb_8246763577" target="_blank" rel="noopener" class="btn">Купить</a>
-              <a href="#fps" class="btn btn-outline" onclick="setPresetByName('i5-3550','GTX 1060 6GB','16 ГБ (8×2)')">Показать FPS</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="card card-active">
-          <div>
-            <div class="photo-box"><span>Фото сборки (image/pc2.jpg)</span><img src="image/pc2.jpg" alt="Сборка GTX 1070"></div>
-            <span class="tag">● В наличии • Мощный Full HD</span>
-            <h3>GTX 1070 Gaming</h3>
-            <span class="fps">Cyberpunk 2077 • RDR 2 • CS2 • Высокие</span>
-            <ul class="specs">
-              <li><span>Процессор</span><strong>Intel Core i5-4590 (4 ядра)</strong></li>
-              <li><span>Видеокарта</span><strong>NVIDIA GTX 1070 8GB </strong></li>
-              <li><span>Память</span><strong>16 ГБ DDR3 (двухканал)</strong></li>
-              <li><span>Накопитель</span><strong>SSD 256 ГБ</strong></li>
-              <li><span>Система</span><strong>Windows 11 Pro + драйверы</strong></li>
-            </ul>
-          </div>
-          <div>
-            <div class="price">24 990 ₽</div>
-            <div class="btn-group">
-              <a href="https://avito.ru/kolchugino/nastolnye_kompyutery/igrovoy_pk_gtx_1070_8527328007" target="_blank" rel="noopener" class="btn">Купить</a>
-              <a href="#fps" class="btn btn-outline" onclick="setPresetByName('i5-4590','GTX 1070 8GB','16 ГБ (8×2)')">Показать FPS</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="card card-active">
-          <div>
-            <div class="photo-box"><span>Фото сборки (image/pc4.jpg)</span><img src="image/pc4.jpg" alt="Сборка 1660S 6gb" onerror="this.style.display='none'"></div>
-            <span class="tag">● В наличии • Оптимальный выбор</span>
-            <h3>1660S 6gb Gaming</h3>
-            <span class="fps">CS2 • GTA V • Cyberpunk 2077 • Full HD</span>
-            <ul class="specs">
-              <li><span>Процессор</span><strong>AMD Ryzen 3 2200G (4 ядра)</strong></li>
-              <li><span>Видеокарта</span><strong>NVIDIA 1660S 6 ГБ </strong></li>
-              <li><span>Память</span><strong>16 ГБ DDR4 (двухканал)</strong></li>
-              <li><span>Накопитель</span><strong>SSD 512 ГБ</strong></li>
-              <li><span>Система</span><strong>Windows 11 Pro + драйверы</strong></li>
-            </ul>
-          </div>
-          <div>
-            <div class="price">29 990 ₽</div>
-            <div class="btn-group">
-              <a href="https://avito.ru/brands/f734abdb51b17464934014f28e9bab50" target="_blank" rel="noopener" class="btn">Купить</a>
-              <a href="#fps" class="btn btn-outline" onclick="setPresetByName('Ryzen 3 2200G','GTX 1660 Super 6GB','16 ГБ (8×2)')">Показать FPS</a>
-            </div>
-          </div>
-        </div>
-
-      </div>
+      <div class="grid-3" id="buildsGrid"></div>
     </div>
   </section>
 
@@ -192,6 +120,28 @@
 </main>
 
 <footer><div class="container">© 2026 Zen &amp; FPS — Сборка и продажа проверенных ПК. г. Кольчугино, Владимирская область | Telegram: @Dannikiti</div></footer>
-<script src="app.js"></script>
+<script src="app.js?v=10"></script>
+<script>
+fetch('builds.json?t=' + Date.now()).then(r => r.json()).then(list => {
+  const box = document.getElementById('buildsGrid');
+  box.innerHTML = list.map(b => `
+    <div class="card card-active">
+      <div>
+        <div class="photo-box"><span>Фото сборки (${b.img})</span><img src="${b.img}" alt="${b.title}" onerror="this.style.display='none'"></div>
+        <span class="tag ${b.tagGray ? 'blue' : ''}">${b.tag}</span>
+        <h3>${b.title}</h3>
+        <span class="fps">${b.games}</span>
+        <ul class="specs">${b.specs.map(s => `<li><span>${s[0]}</span><strong>${s[1]}</strong></li>`).join('')}</ul>
+      </div>
+      <div>
+        <div class="price">${b.price}</div>
+        <div class="btn-group">
+          <a href="${b.link}" target="_blank" rel="noopener" class="btn">Купить</a>
+          <a href="#fps" class="btn btn-outline" onclick="setPresetByName('${b.cpuPreset}','${b.gpuPreset}','${b.ramPreset}')">Показать FPS</a>
+        </div>
+      </div>
+    </div>`).join('');
+});
+</script>
 </body>
 </html>
