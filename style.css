@@ -43,10 +43,10 @@ header {
   padding: 11px 14px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: .9rem;
   border: 1px solid #ffffff; cursor: pointer; text-align: center; transition: transform .2s, background .2s;
 }
-.btn:hover { background: #e2e2e2; transform: translateY(-2px); }
+.btn:hover { background: #e2e2e2; color: #000000; transform: translateY(-2px); }
 
-.btn-outline { background: rgba(0, 0, 0, 0.45); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.35); }
-.btn-outline:hover { background: #ffffff; color: #000000; border-color: #ffffff; }
+.btn-outline { background: #ffffff; color: #000000; border: 1px solid #ffffff; }
+.btn-outline:hover { background: #e2e2e2; color: #000000; border-color: #e2e2e2; transform: translateY(-2px); }
 .btn-group { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
 .hero { padding: 80px 0 60px; text-align: center; }
