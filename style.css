@@ -12,7 +12,7 @@ html { scroll-behavior: smooth; }
 
 body {
   background-color: var(--bg);
-  background-image: linear-gradient(rgba(5, 5, 5, 0.78), rgba(5, 5, 5, 0.85)), url('bg.jpg');
+  background-image: linear-gradient(rgba(5, 5, 5, 0.35), rgba(5, 5, 5, 0.45)), url('bg.jpg');
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
