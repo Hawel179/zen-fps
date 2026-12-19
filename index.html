@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Zen &amp; FPS — Игровые сборки ПК с проверкой в г. Кольчугино</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+    .build-desc {
+      font-size: 0.88rem;
+      line-height: 1.45;
+      color: #a1a1aa;
+      background: rgba(255, 255, 255, 0.04);
+      border-left: 3px solid #3b82f6;
+      padding: 9px 12px;
+      border-radius: 6px;
+      margin: 14px 0 12px;
+    }
+  </style>
 </head>
 <body>
 
@@ -127,9 +139,11 @@
 
 <footer><div class="container">© 2026 Zen &amp; FPS — Сборка и продажа проверенных ПК. г. Кольчугино, Владимирская область | Telegram: @Dannikiti</div></footer>
 <script src="app.js?v=18"></script>
+<script src="builds.js?v=2"></script>
 <script>
-fetch('builds.json?t=' + Date.now()).then(r => r.json()).then(list => {
+function renderBuildsList(list) {
   const box = document.getElementById('buildsGrid');
+  if (!box || !Array.isArray(list)) return;
   box.innerHTML = list.map(b => `
     <div class="card card-active">
       <div>
@@ -140,6 +154,7 @@ fetch('builds.json?t=' + Date.now()).then(r => r.json()).then(list => {
         <ul class="specs">${b.specs.map(s => `<li><span>${s[0]}</span><strong>${s[1]}</strong></li>`).join('')}</ul>
       </div>
       <div>
+        ${b.desc ? `<p class="build-desc">${b.desc}</p>` : ''}
         <div class="price">${b.price}</div>
         <div class="btn-group">
           <a href="${b.link}" target="_blank" rel="noopener" class="btn">Купить</a>
@@ -147,7 +162,18 @@ fetch('builds.json?t=' + Date.now()).then(r => r.json()).then(list => {
         </div>
       </div>
     </div>`).join('');
-});
+}
+
+if (window.BUILDS) {
+  renderBuildsList(window.BUILDS);
+}
+
+if (location.protocol !== 'file:') {
+  fetch('builds.json?t=' + Date.now())
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(list => renderBuildsList(list))
+    .catch(() => {});
+}
 
 function openMyMax() {
   const profileUrl = 'https://' + 'max.ru/u/' + 'f9LHodD0cOK1B0Ni8THos_th38b_IrA67_i2_maywwA3uP1Qe7pRZCI9fw0';
@@ -156,4 +182,3 @@ function openMyMax() {
 </script>
 </body>
 </html>
-
