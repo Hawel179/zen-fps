@@ -3,202 +3,303 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Zen &amp; FPS — Игровые сборки ПК с проверкой в г. Кольчугино</title>
+  <title>Zen & FPS — Игровые сборки ПК с проверкой в г. Кольчугино</title>
   <link rel="stylesheet" href="style.css?v=6">
-  <style>
-    .btn, .btn-outline, a.btn, a.btn-outline, button.btn {
-      background-color: white !important;
-      color: black !important;
-      border: 1px solid white !important;
-    }
-    .btn:hover, .btn-outline:hover, a.btn:hover, a.btn-outline:hover {
-      background-color: lightgray !important;
-      color: black !important;
-      border-color: lightgray !important;
-    }
-    .hero-actions .btn, .btn-group .btn-outline {
-      background-color: rgba(15, 15, 18, 0.85) !important;
-      color: white !important;
-      border: 1px solid rgba(255, 255, 255, 0.35) !important;
-    }
-    .hero-actions .btn:hover, .btn-group .btn-outline:hover {
-      background-color: white !important;
-      color: black !important;
-      border-color: white !important;
-    }
-    .build-desc {
-      font-size: 0.88rem;
-      line-height: 1.45;
-      color: #cbd5e1;
-      background: rgba(255, 255, 255, 0.05);
-      border-left: 3px solid rgb(59, 130, 246);
-      padding: 9px 12px;
-      border-radius: 6px;
-      margin: 14px 0 12px;
-    }
-  </style>
 </head>
 <body>
 
-<header>
-  <div class="container nav">
-    <a href="#" class="logo">ZEN &amp;<span>FPS</span></a>
-    <ul class="nav-links">
-      <li><a href="#builds">Готовые ПК</a></li>
-      <li><a href="#quality">Проверка и гарантия</a></li>
-      <li><a href="#services">Услуги</a></li>
-      <li><a href="#fps">Тест FPS</a></li>
-      <li><a href="#contacts">Контакты</a></li>
-    </ul>
-  </div>
-</header>
-
-<main>
-  <section class="hero">
-    <div class="container">
-      <span class="badge">г. Кольчугино, Владимирская область • Отправка Авито Доставкой</span>
-      <h1>Максимум FPS за минимальный бюджет</h1>
-      <p>Собираю надёжные игровые и рабочие ПК в г. Кольчугино (Владимирская область). Проверенные комплектующие, свежая термопаста, Windows 11 Pro и полные стресс-тесты перед выдачей.</p>
-      <div class="hero-actions">
-        <a href="#builds" class="btn">Смотреть сборки в наличии</a>
-        <a href="#fps" class="btn btn-outline">Показать FPS в играх</a>
-      </div>
+  <!-- Шапка -->
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">ZEN &amp; <span>FPS</span></a>
+      <ul class="nav-links">
+        <li><a href="#builds">Готовые ПК</a></li>
+        <li><a href="#quality">Проверка и гарантия</a></li>
+        <li><a href="#services">Услуги</a></li>
+        <li><a href="#fps-calc">Тест FPS</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
     </div>
-  </section>
+  </header>
 
+  <!-- Первый экран -->
+  <div class="container hero">
+    <div class="badge">г. Кольчугино, Владимирская область • Отправка Авито Доставкой</div>
+    <h1>Максимум FPS за минимальный бюджет</h1>
+    <p>Собираю надёжные игровые и рабочие ПК в г. Кольчугино (Владимирская область). Проверенные комплектующие, свежая термопаста, Windows 11 Pro и полные стресс-тесты перед выдачей.</p>
+    <div class="hero-actions">
+      <a href="#builds" class="btn btn-outline">Смотреть сборки в наличии</a>
+      <a href="#fps-calc" class="btn btn-outline">Показать FPS в играх</a>
+    </div>
+  </div>
+
+  <!-- Готовые сборки -->
   <section id="builds">
     <div class="container">
       <h2 class="section-title">Готовые сборки и конфигурации</h2>
       <p class="section-sub">Оптимальное соотношение цены и производительности — всё настроено и готово к играм</p>
-      <div class="grid-3" id="buildsGrid"></div>
+      <div id="buildsGrid" class="grid-3"></div>
     </div>
   </section>
 
+  <!-- Проверка и гарантия -->
   <section id="quality">
     <div class="container">
       <h2 class="section-title">Проверка и гарантия</h2>
       <p class="section-sub">Каждая комплектующая проходит диагностику до попадания в корпус</p>
-      <div class="grid-3">
-        <div class="card card-active card-wide"><h3>Гарантия 3 месяца</h3><p>Даю личную гарантию 3 месяца на каждый собранный системный блок. Если возникнет неисправность по железу — бесплатно проведу диагностику и заменю комплектующую.</p></div>
-        <div class="card"><h3>Обслуживание перед сборкой</h3><p>Видеокарты и процессоры очищены от пыли, заменена термопаста и термопрокладки — температуры всегда в норме под нагрузкой.</p></div>
-        <div class="card"><h3>Быстрый старт под SSD</h3><p>Windows 11 Pro установлена на SSD — система загружается за 10–15 секунд без тормозов.</p></div>
-        <div class="card"><h3>Стресс-тесты</h3><p>Проверяем ПК в OCCT, FurMark и реальных играх. Никаких артефактов, перегревов и вылетов.</p></div>
+
+      <div class="grid-4">
+        <div class="card">
+          <h3>Гарантия 3 месяца</h3>
+          <p>Даю личную гарантию 3 месяца на каждый собранный системный блок. Если возникнет неисправность по железу — бесплатно проведу диагностику и заменю комплектующую.</p>
+        </div>
+        <div class="card">
+          <h3>Обслуживание перед сборкой</h3>
+          <p>Видеокарты и процессоры очищены от пыли, заменена термопаста и термопрокладки — температуры всегда в норме под нагрузкой.</p>
+        </div>
+        <div class="card">
+          <h3>Быстрый старт под SSD</h3>
+          <p>Windows 11 Pro установлена на SSD — система загружается за 10–15 секунд без тормозов.</p>
+        </div>
+        <div class="card">
+          <h3>Стресс-тесты</h3>
+          <p>Проверяем ПК в OCCT, FurMark и реальных играх. Никаких артефактов, перегревов и вылетов.</p>
+        </div>
+      </div>
+
+      <!-- Проверка гарантии по серийному номеру -->
+      <div class="warranty-box">
+        <h3>Проверить гарантию по серийному номеру</h3>
+        <p>Введите серийный номер из гарантийного талона или наклейки на корпусе (например, SB26-001)</p>
+        <div class="warranty-form">
+          <input type="text" id="serialInput" placeholder="Например: SB26-001" onkeydown="if(event.key==='Enter') checkWarranty()">
+          <button type="button" class="btn" onclick="checkWarranty()">Проверить</button>
+        </div>
+        <div id="warrantyResult" class="warranty-result"></div>
       </div>
     </div>
   </section>
-
+    <!-- Услуги -->
   <section id="services">
     <div class="container">
       <h2 class="section-title">Услуги</h2>
       <p class="section-sub">Помогу собрать новый ПК или прокачать ваш текущий компьютер в г. Кольчугино</p>
+
       <div class="grid-3">
-        <div class="card"><h3>Подбор на вторичном рынке</h3><p>Помогу выжать максимум из минимального бюджета, проверю видеокарту, процессор и плату перед покупкой.</p></div>
-        <div class="card"><h3>Апгрейд старого ПК</h3><p>Подберу процессор, добавлю оперативную память и SSD, заменю видеокарту и блок питания без лишних затрат.</p></div>
-        <div class="card"><h3>Чистка и установка Windows</h3><p>Полная профилактика от пыли, замена термоинтерфейсов, установка чистой Windows 11 Pro, драйверов и программ.</p></div>
-      </div>
-
-      <div class="card card-active" style="margin-top:24px;text-align:center">
-        <h3 style="margin-bottom:8px">Нужна сборка или ремонт ПК?</h3>
-        <p style="margin-bottom:18px">Напишите мне в личный чат MAX — обсудим бюджет, задачи и подберём лучшее железо</p>
-        <a href="#" onclick="openMyMax();return false" class="btn" style="display:inline-block;padding:14px 36px;font-size:1rem">Написать мне в MAX</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="fps">
-    <div class="container">
-      <h2 class="section-title">Показатели FPS в играх</h2>
-      <p class="section-sub">Выберите комплектующие и посмотрите ориентировочный FPS в Full HD (1920×1080)</p>
-      <div class="calc-grid">
-        <div class="calc-controls">
-          <div><label for="selCpu">Процессор</label><select id="selCpu" onchange="calcFps()"></select></div>
-          <div><label for="selGpu">Видеокарта</label><select id="selGpu" onchange="calcFps()"></select></div>
-          <div><label for="selRam">Оперативная память</label><select id="selRam" onchange="calcFps()"></select></div>
+        <div class="card">
+          <h3>Подбор на вторичном рынке</h3>
+          <p>Помогу выжать максимум из минимального бюджета, проверю видеокарту, процессор и плату перед покупкой.</p>
         </div>
-        <div>
-          <table class="fps-table">
-            <thead><tr><th>Игра (1920×1080)</th><th>Низкие</th><th>Средние</th><th>Высокие</th></tr></thead>
-            <tbody id="fpsBody"></tbody>
-          </table>
+        <div class="card">
+          <h3>Апгрейд старого ПК</h3>
+          <p>Подберу процессор, добавлю оперативную память и SSD, заменю видеокарту и блок питания без лишних затрат.</p>
         </div>
-        <div class="custom-game-box">
-          <h4>Своя игра (1920×1080)</h4>
-          <label for="selGame">Выберите игру из списка</label>
-          <select id="selGame" onchange="calcFps()"></select>
-          <div class="custom-res">
-            <div class="custom-row"><span>Низкие</span><strong id="cLow">—</strong></div>
-            <div class="custom-row"><span>Средние</span><strong id="cMed">—</strong></div>
-            <div class="custom-row"><span>Высокие</span><strong id="cHigh">—</strong></div>
+        <div class="card">
+          <h3>Чистка и установка Windows</h3>
+          <p>Полная профилактика от пыли, замена термоинтерфейсов, установка чистой Windows 11 Pro, драйверов и программ.</p>
+        </div>
+        <div class="card card-wide">
+          <h3>Нужна сборка или ремонт ПК?</h3>
+          <p style="margin-bottom: 16px;">Напишите мне в личный чат MAX — обсудим бюджет, задачи и подберём лучшее железо</p>
+          <div>
+            <a href="https://t.me" target="_blank" class="btn">Написать мне в MAX</a>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="contacts">
+  <!-- Калькулятор FPS -->
+  <section id="fps-calc">
     <div class="container">
-      <h2 class="section-title">Контакты и связь</h2>
-      <p class="section-sub">Работаю по г. Кольчугино, Владимирской области • Отправка в другие города Авито Доставкой</p>
-      <div class="grid-3">
-        <div class="card card-active" style="text-align:center">
-          <div><h3>Личный Telegram</h3><p style="margin-bottom:16px">Быстрая связь по вопросам покупки, тестам и сборкам на заказ (@Dannikiti)</p></div>
-          <a href="#" onclick="window.open('https://'+'t.me/Dannikiti','_blank');return false" class="btn">Написать в Telegram</a>
+      <h2 class="section-title">Показатели FPS в играх</h2>
+      <p class="section-sub">Выберите комплектующие и посмотрите ориентировочный FPS в Full HD (1920×1080)</p>
+
+      <div class="calc-grid">
+        <div class="calc-controls">
+          <div>
+            <label for="selCpu">Процессор</label>
+            <select id="selCpu" onchange="calcFps()"></select>
+          </div>
+          <div>
+            <label for="selGpu">Видеокарта</label>
+            <select id="selGpu" onchange="calcFps()"></select>
+          </div>
+          <div>
+            <label for="selRam">Оперативная память</label>
+            <select id="selRam" onchange="calcFps()"></select>
+          </div>
         </div>
-        <div class="card" style="text-align:center">
-          <div><h3>Telegram-канал</h3><p style="margin-bottom:16px">Обзоры железа, новые поступления сборок и актуальные цены без воды</p></div>
-          <a href="#" onclick="window.open('https://'+'t.me/+YFkV56wHusc3YWYy','_blank');return false" class="btn btn-outline">Перейти в канал</a>
+
+        <div style="overflow-x: auto;">
+          <table class="fps-table">
+            <thead>
+              <tr>
+                <th>Игра (1920×1080)</th>
+                <th>Низкие</th>
+                <th>Средние</th>
+                <th>Высокие</th>
+              </tr>
+            </thead>
+            <tbody id="fpsBody"></tbody>
+          </table>
         </div>
-        <div class="card" style="text-align:center">
-          <div><h3>Профиль на Авито</h3><p style="margin-bottom:16px">Все актуальные объявления в г. Кольчугино, отзывы покупателей и Авито Доставка</p></div>
-          <a href="#" onclick="window.open('https://'+'www.avito.ru/brands/f734abdb51b17464934014f28e9bab50','_blank');return false" class="btn btn-outline">Открыть Авито</a>
+
+        <div class="custom-game-box" style="padding: 20px; border-radius: 12px;">
+          <h3 style="font-size: 1.08rem; font-weight: 800; margin-bottom: 10px;">Своя игра (1920×1080)</h3>
+          <label for="selGame" style="margin-bottom: 8px;">Выберите игру из списка</label>
+          <select id="selGame" onchange="calcFps()" style="margin-bottom: 16px; border-radius: 10px;"></select>
+
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(5, 5, 5, 0.75); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 12px 16px; font-size: .92rem;">
+              <span style="color: var(--muted);">Низкие</span>
+              <strong id="cLow" style="color: #fff; font-weight: 800;">—</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(5, 5, 5, 0.75); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 12px 16px; font-size: .92rem;">
+              <span style="color: var(--muted);">Средние</span>
+              <strong id="cMed" style="color: #fff; font-weight: 800;">—</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(5, 5, 5, 0.75); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 12px 16px; font-size: .92rem;">
+              <span style="color: var(--muted);">Высокие</span>
+              <strong id="cHigh" style="color: #fff; font-weight: 800;">—</strong>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
-</main>
 
-<footer><div class="container">© 2026 Zen &amp; FPS — Сборка и продажа проверенных ПК. г. Кольчугино, Владимирская область | Telegram: @Dannikiti</div></footer>
-<script src="app.js?v=18"></script>
-<script src="builds.js?v=2"></script>
-<script>
-function renderBuildsList(list) {
-  const box = document.getElementById('buildsGrid');
-  if (!box || !Array.isArray(list)) return;
-  box.innerHTML = list.map(b => `
-    <div class="card card-active">
-      <div>
-        <div class="photo-box"><span>Фото сборки (${b.img})</span><img src="${b.img}" alt="${b.title}" onerror="this.style.display='none'"></div>
-        <span class="tag ${b.tagGray ? 'blue' : ''}">${b.tag}</span>
-        <h3>${b.title}</h3>
-        <span class="fps">${b.games}</span>
-        <ul class="specs">${b.specs.map(s => `<li><span>${s[0]}</span><strong>${s[1]}</strong></li>`).join('')}</ul>
-      </div>
-      <div>
-        ${b.desc ? `<p class="build-desc">${b.desc}</p>` : ''}
-        <div class="price">${b.price}</div>
-        <div class="btn-group">
-          <a href="${b.link}" target="_blank" rel="noopener" class="btn">Купить</a>
-          <a href="#fps" class="btn btn-outline" onclick="setPresetByName('${b.cpuPreset}','${b.gpuPreset}','${b.ramPreset}')">Показать FPS</a>
+  <!-- Контакты -->
+  <section id="contacts">
+    <div class="container">
+      <h2 class="section-title">Контакты и связь</h2>
+      <p class="section-sub">Работаю по г. Кольчугино, Владимирской области • Отправка в другие города Авито Доставкой</p>
+
+      <div class="grid-3">
+        <div class="card">
+          <div>
+            <h3>Личный Telegram</h3>
+            <p style="margin-bottom: 16px;">Быстрая связь по вопросам покупки, тестам и сборкам на заказ (@Dannikiti)</p>
+          </div>
+          <a href="https://t.me" target="_blank" class="btn">Написать в Telegram</a>
+        </div>
+        <div class="card">
+          <div>
+            <h3>Telegram-канал</h3>
+            <p style="margin-bottom: 16px;">Обзоры железа, новые поступления сборок и актуальные цены без воды</p>
+          </div>
+          <a href="https://t.me" target="_blank" class="btn">Перейти в канал</a>
+        </div>
+        <div class="card">
+          <div>
+            <h3>Профиль на Авито</h3>
+            <p style="margin-bottom: 16px;">Все актуальные объявления в г. Кольчугино, отзывы покупателей и Авито Доставка</p>
+          </div>
+          <a href="https://avito.ru" target="_blank" class="btn">Открыть Авито</a>
         </div>
       </div>
-    </div>`).join('');
-}
+    </div>
+  </section>
 
-if (window.BUILDS) {
-  renderBuildsList(window.BUILDS);
-}
+  <footer style="border-top: 1px solid var(--border); padding: 26px 0; text-align: center; color: var(--muted); font-size: .88rem;">
+    <div class="container">
+      © 2026 Zen &amp; FPS — Сборка и продажа проверенных ПК. г. Кольчугино, Владимирская область | Telegram: @Dannikiti
+    </div>
+  </footer>
 
-if (location.protocol !== 'file:') {
-  fetch('builds.json?t=' + Date.now())
-    .then(r => r.ok ? r.json() : Promise.reject())
-    .then(list => renderBuildsList(list))
-    .catch(() => {});
-}
+  <!-- Подключение данных и скриптов -->
+  <script src="builds.js?v=6"></script>
+  <script src="app.js?v=6"></script>
+  <script src="warranty.js?v=6"></script>
 
-function openMyMax() {
-  const profileUrl = 'https://' + 'max.ru/u/' + 'f9LHodD0cOK1B0Ni8THos_th38b_IrA67_i2_maywwA3uP1Qe7pRZCI9fw0';
-  window.open(profileUrl, '_blank');
-}
-</script>
+  <script>
+    function renderBuilds() {
+      const grid = document.getElementById('buildsGrid');
+      const builds = window.BUILDS || [];
+      if (!grid) return;
+
+      grid.innerHTML = builds.map(b => {
+        const specsHtml = (b.specs || []).map(s => `<li><span>${s[0]}</span><strong>${s[1]}</strong></li>`).join('');
+        const tagClass = b.tagGray ? 'tag blue' : 'tag';
+        return `
+          <div class="card">
+            <div>
+              <div class="photo-box">
+                <img src="${b.img}" alt="${b.title}" onerror="this.style.display='none'">
+                <span>Фото: ${b.title}</span>
+              </div>
+              <span class="${tagClass}">${b.tag}</span>
+              <h3>${b.title}</h3>
+              <div class="fps">${b.games}</div>
+              <p>${b.desc}</p>
+              <ul class="specs">${specsHtml}</ul>
+            </div>
+            <div>
+              <div class="price">${b.price}</div>
+              <div class="btn-group">
+                <a href="${b.link}" target="_blank" class="btn">Купить</a>
+                <button type="button" class="btn btn-outline" onclick="testBuildFps('${b.cpuPreset}', '${b.gpuPreset}', '${b.ramPreset}')">Тест FPS</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function testBuildFps(cpu, gpu, ram) {
+      if (typeof setPresetByName === 'function') {
+        setPresetByName(cpu, gpu, ram);
+      }
+      document.getElementById('fps-calc').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function checkWarranty() {
+      const input = document.getElementById('serialInput');
+      const resBox = document.getElementById('warrantyResult');
+      const sn = input.value.trim().toUpperCase();
+
+      resBox.className = 'warranty-result';
+
+      if (!sn) {
+        resBox.classList.add('not-found');
+        resBox.innerHTML = 'Введите серийный номер системного блока.';
+        return;
+      }
+
+      const db = window.WARRANTY || {};
+      const item = db[sn];
+
+      if (!item) {
+        resBox.classList.add('not-found');
+        resBox.innerHTML = `Серийный номер <strong>${sn}</strong> не найден в базе. Проверьте правильность ввода или напишите в Telegram (@Dannikiti).`;
+        return;
+      }
+
+      const parts = item.date.split('.');
+      const purchaseDate = new Date(parts[2], parts[1] - 1, parts[0]);
+      const endDate = new Date(purchaseDate);
+      endDate.setMonth(endDate.getMonth() + 3);
+
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      const formatDate = (d) => d.toLocaleDateString('ru-RU', {
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric'
+      });
+
+      if (today <= endDate) {
+        resBox.classList.add('active');
+        resBox.innerHTML = `<strong>● Гарантия активна</strong><br>Модель ПК: <strong>${item.model}</strong><br>Дата покупки: <strong>${item.date}</strong><br>Гарантия действует до: <strong>${formatDate(endDate)}</strong>`;
+      } else {
+        resBox.classList.add('expired');
+        resBox.innerHTML = `<strong>✕ Срок гарантии истёк</strong><br>Модель ПК: <strong>${item.model}</strong><br>Дата покупки: <strong>${item.date}</strong><br>Гарантия действовала до: <strong>${formatDate(endDate)}</strong>`;
+      }
+    }
+
+    renderBuilds();
+  </script>
 </body>
 </html>
+

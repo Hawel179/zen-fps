@@ -1,10 +1,10 @@
 :root {
   --bg: #050505;
-  --card: rgba(14, 14, 14, 0.68);
-  --card-hover: rgba(22, 22, 22, 0.85);
-  --border: rgba(255, 255, 255, 0.22);
+  --card: rgba(14, 14, 14, 0.78);
+  --card-hover: rgba(22, 22, 22, 0.9);
+  --border: rgba(255, 255, 255, 0.14);
   --text: #ffffff;
-  --muted: #cbd5e1;
+  --muted: #a3a3a3;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
@@ -12,7 +12,7 @@ html { scroll-behavior: smooth; }
 
 body {
   background-color: var(--bg);
-  background-image: linear-gradient(rgba(5, 5, 5, 0.12), rgba(5, 5, 5, 0.18)), url('bg.jpg');
+  background-image: linear-gradient(rgba(5, 5, 5, 0.35), rgba(5, 5, 5, 0.45)), url('bg.jpg');
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
@@ -24,7 +24,7 @@ body {
 
 header {
   position: sticky; top: 0;
-  background: rgba(5, 5, 5, 0.65);
+  background: rgba(5, 5, 5, 0.85);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border);
   z-index: 100;
@@ -43,26 +43,26 @@ header {
   padding: 11px 14px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: .9rem;
   border: 1px solid #ffffff; cursor: pointer; text-align: center; transition: transform .2s, background .2s;
 }
-.btn:hover { background: #e2e2e2; color: #000000; transform: translateY(-2px); }
+.btn:hover { background: #e2e2e2; transform: translateY(-2px); }
 
-.btn-outline { background: #ffffff; color: #000000; border: 1px solid #ffffff; }
-.btn-outline:hover { background: #e2e2e2; color: #000000; border-color: #e2e2e2; transform: translateY(-2px); }
+.btn-outline { background: rgba(0, 0, 0, 0.4); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.3); }
+.btn-outline:hover { background: #ffffff; color: #000000; border-color: #ffffff; }
 .btn-group { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
 .hero { padding: 80px 0 60px; text-align: center; }
 .badge {
-  display: inline-block; padding: 6px 16px; background: rgba(20, 20, 20, 0.75);
-  backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.25);
+  display: inline-block; padding: 6px 16px; background: rgba(20, 20, 20, 0.8);
+  backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.2);
   color: #e5e5e5; border-radius: 99px; font-size: .85rem; font-weight: 600; margin-bottom: 18px;
 }
 
-.hero h1 { font-size: clamp(2.1rem, 5vw, 3.6rem); font-weight: 900; line-height: 1.1; margin-bottom: 16px; color: #ffffff; letter-spacing: -0.5px; text-shadow: 0 4px 20px rgba(0,0,0,0.85); }
-.hero p { color: #f1f5f9; max-width: 640px; margin: 0 auto 30px; font-size: 1.05rem; text-shadow: 0 2px 12px rgba(0,0,0,0.9); }
+.hero h1 { font-size: clamp(2.1rem, 5vw, 3.6rem); font-weight: 900; line-height: 1.1; margin-bottom: 16px; color: #ffffff; letter-spacing: -0.5px; }
+.hero p { color: #cccccc; max-width: 640px; margin: 0 auto 30px; font-size: 1.05rem; }
 .hero-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
 
 section { padding: 65px 0; scroll-margin-top: 70px; }
-.section-title { font-size: 2rem; font-weight: 800; margin-bottom: 8px; text-align: center; letter-spacing: .3px; text-shadow: 0 2px 14px rgba(0,0,0,0.85); }
-.section-sub { color: #e2e8f0; text-align: center; margin-bottom: 40px; text-shadow: 0 2px 10px rgba(0,0,0,0.9); }
+.section-title { font-size: 2rem; font-weight: 800; margin-bottom: 8px; text-align: center; letter-spacing: .3px; }
+.section-sub { color: var(--muted); text-align: center; margin-bottom: 40px; }
 
 .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
 .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
@@ -90,11 +90,11 @@ section { padding: 65px 0; scroll-margin-top: 70px; }
 .photo-box span { position: absolute; z-index: 1; padding: 0 10px; text-align: center; }
 
 .tag { font-size: .74rem; text-transform: uppercase; font-weight: 800; color: #ffffff; margin-bottom: 6px; display: block; letter-spacing: .6px; }
-.tag.blue { color: #cbd5e1; }
+.tag.blue { color: #999999; }
 
 .fps {
-  display: inline-block; background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2); color: #f1f5f9;
+  display: inline-block; background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15); color: #e5e5e5;
   font-size: .78rem; padding: 4px 9px; border-radius: 6px; margin-bottom: 10px;
 }
 
@@ -104,6 +104,206 @@ section { padding: 65px 0; scroll-margin-top: 70px; }
 
 .price { font-size: 1.55rem; font-weight: 900; margin-bottom: 12px; color: #ffffff; }
 
+/* === Конфигуратор сборки на заказ === */
+.build-config-grid {
+  max-width: 1340px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 24px;
+  align-items: start;
+}
+
+.config-options {
+  background: var(--card);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 26px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.config-group label {
+  display: block;
+  font-size: .88rem;
+  color: var(--muted);
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.config-group select {
+  width: 100%;
+  padding: 12px 14px;
+  background: rgba(5, 5, 5, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 8px;
+  color: #fff;
+  font-size: .95rem;
+  cursor: pointer;
+  transition: border-color .2s;
+}
+
+.config-group select:focus {
+  outline: none;
+  border-color: #ffffff;
+}
+
+.config-group-wide {
+  grid-column: 1 / -1;
+}
+
+.config-summary {
+  background: var(--card);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 16px;
+  padding: 26px;
+  position: sticky;
+  top: 90px;
+}
+
+.config-summary h3 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+
+.summary-list {
+  list-style: none;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 0;
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.summary-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: .88rem;
+  color: var(--muted);
+}
+
+.summary-list li strong {
+  color: #ffffff;
+  text-align: right;
+}
+
+.config-warn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: .82rem;
+  color: #e5e5e5;
+  margin-bottom: 14px;
+  display: none;
+}
+
+.config-total-label {
+  font-size: .85rem;
+  color: var(--muted);
+}
+
+.config-total-price {
+  font-size: 1.9rem;
+  font-weight: 900;
+  color: #ffffff;
+  margin: 2px 0 8px;
+}
+
+.config-note {
+  font-size: .78rem;
+  color: var(--muted);
+  margin-bottom: 16px;
+  line-height: 1.4;
+}
+
+/* === Проверка гарантии по серийному номеру === */
+.warranty-box {
+  margin-top: 24px;
+  background: var(--card);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 16px;
+  padding: 26px;
+  text-align: center;
+}
+
+.warranty-box h3 {
+  font-size: 1.3rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.warranty-box p {
+  color: var(--muted);
+  font-size: .92rem;
+  margin-bottom: 18px;
+}
+
+.warranty-form {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.warranty-form input {
+  flex: 1;
+  padding: 12px 14px;
+  background: rgba(5, 5, 5, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: .95rem;
+  text-transform: uppercase;
+}
+
+.warranty-form input:focus {
+  outline: none;
+  border-color: #ffffff;
+}
+
+.warranty-result {
+  max-width: 540px;
+  margin: 16px auto 0;
+  padding: 14px 18px;
+  border-radius: 10px;
+  font-size: .92rem;
+  display: none;
+  text-align: left;
+  line-height: 1.55;
+}
+
+.warranty-result.active {
+  display: block;
+  background: rgba(34, 197, 94, 0.14);
+  border: 1px solid rgba(34, 197, 94, 0.45);
+  color: #dcfce7;
+}
+
+.warranty-result.expired {
+  display: block;
+  background: rgba(239, 68, 68, 0.14);
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  color: #fee2e2;
+}
+
+.warranty-result.not-found {
+  display: block;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #e5e5e5;
+}
+
+/* === Калькулятор FPS === */
 .calc-grid {
   max-width: 1340px; margin: 0 auto;
   display: grid; grid-template-columns: 280px 1fr 290px; gap: 22px; align-items: start;
@@ -120,26 +320,9 @@ section { padding: 65px 0; scroll-margin-top: 70px; }
 .fps-table { width: 100%; border-collapse: collapse; text-align: center; }
 .fps-table th { padding: 12px 8px; border-bottom: 1px solid var(--border); color: var(--muted); font-size: .85rem; text-transform: uppercase; }
 .fps-table th:first-child, .fps-table td:first-child { text-align: left; padding-left: 10px; }
-.fps-table td { padding: 13px 8px; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: .95rem; }
+.fps-table td { padding: 13px 8px; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: .95rem; }
 .fps-hi { font-weight: 800; color: #ffffff; }
 
 .custom-game-box {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 12px; padding: 18px;
-}
-.custom-game-box h4 { font-size: 1.05rem; font-weight: 800; margin-bottom: 12px; color: #fff; }
-.custom-res { margin-top: 16px; display: flex; flex-direction: column; gap: 8px; }
-.custom-row {
-  display: flex; justify-content: space-between; align-items: center;
-  padding: 9px 12px; background: rgba(5, 5, 5, 0.7);
-  border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; font-size: .92rem;
-}
-.custom-row span { color: var(--muted); }
-.custom-row strong { font-weight: 800; color: #ffffff; }
-
-footer { border-top: 1px solid var(--border); padding: 30px 0; text-align: center; color: var(--muted); font-size: .88rem; background: rgba(5, 5, 5, 0.75); }
-
-@media (max-width: 1120px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } .calc-grid { grid-template-columns: 1fr; } }
-@media (max-width: 820px) { .grid-3 { grid-template-columns: 1fr; } }
-@media (max-width: 680px) { .nav-links { display: none; } .grid-4 { grid-template-columns: 1fr; } }
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.16);
