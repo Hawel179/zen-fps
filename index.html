@@ -3,8 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   <title>Zen & FPS — Игровые сборки ПК с проверкой в г. Кольчугино</title>
-  <link rel="stylesheet" href="style.css?v=6">
+  <script>
+    document.write('<link rel="stylesheet" href="style.css?t=' + Date.now() + '">');
+  </script>
 </head>
 <body>
 
@@ -70,16 +75,16 @@
       <!-- Проверка гарантии по серийному номеру -->
       <div class="warranty-box">
         <h3>Проверить гарантию по серийному номеру</h3>
-        <p>Введите серийный номер из гарантийного талона или наклейки на корпусе (например, SBxx-xxx)</p>
+        <p>Введите серийный номер из гарантийного талона или наклейки на корпусе (например, SB26-xxx)</p>
         <div class="warranty-form">
-          <input type="text" id="serialInput" placeholder="Например: SBxx-xxx" onkeydown="if(event.key==='Enter') checkWarranty()">
+          <input type="text" id="serialInput" placeholder="Например: SB26-xxx" onkeydown="if(event.key==='Enter') checkWarranty()">
           <button type="button" class="btn" onclick="checkWarranty()">Проверить</button>
         </div>
         <div id="warrantyResult" class="warranty-result"></div>
       </div>
     </div>
   </section>
-    <!-- Услуги -->
+  <!-- Услуги -->
   <section id="services">
     <div class="container">
       <h2 class="section-title">Услуги</h2>
@@ -207,10 +212,13 @@
     </div>
   </footer>
 
-  <!-- Подключение данных и скриптов -->
-  <script src="builds.js?v=6"></script>
-  <script src="app.js?v=6"></script>
-  <script src="warranty.js?v=6"></script>
+  <!-- Подключение данных и скриптов с принудительным сбросом кэша -->
+  <script>
+    const ts = Date.now();
+    document.write('<script src="builds.js?t=' + ts + '"><\/script>');
+    document.write('<script src="app.js?t=' + ts + '"><\/script>');
+    document.write('<script src="warranty.js?t=' + ts + '"><\/script>');
+  </script>
 
   <script>
     function renderBuilds() {
@@ -302,4 +310,3 @@
   </script>
 </body>
 </html>
-
