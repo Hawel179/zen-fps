@@ -103,7 +103,6 @@ section { padding: 65px 0; scroll-margin-top: 70px; }
 .specs li strong { color: var(--text); font-weight: 600; text-align: right; }
 
 .price { font-size: 1.55rem; font-weight: 900; margin-bottom: 12px; color: #ffffff; }
-
 /* === Конфигуратор сборки на заказ === */
 .build-config-grid {
   max-width: 1340px;
@@ -266,6 +265,10 @@ section { padding: 65px 0; scroll-margin-top: 70px; }
   text-transform: uppercase;
 }
 
+.warranty-form input::placeholder {
+  text-transform: none;
+}
+
 .warranty-form input:focus {
   outline: none;
   border-color: #ffffff;
@@ -326,3 +329,82 @@ section { padding: 65px 0; scroll-margin-top: 70px; }
 .custom-game-box {
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+/* === Адаптация под мобильные устройства === */
+@media (max-width: 992px) {
+  .grid-4,
+  .grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .calc-grid,
+  .build-config-grid {
+    grid-template-columns: 1fr;
+  }
+  .config-summary {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    background-attachment: scroll;
+  }
+  .nav {
+    flex-direction: column;
+    height: auto;
+    padding: 12px 0;
+    gap: 10px;
+  }
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 14px;
+  }
+  .nav-links a {
+    font-size: .85rem;
+  }
+  .hero {
+    padding: 45px 0 35px;
+  }
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  section {
+    padding: 40px 0;
+    scroll-margin-top: 95px;
+  }
+  .section-title {
+    font-size: 1.55rem;
+  }
+  .section-sub {
+    margin-bottom: 24px;
+    font-size: .92rem;
+  }
+  .grid-4,
+  .grid-3,
+  .config-options {
+    grid-template-columns: 1fr;
+  }
+  .warranty-box {
+    padding: 20px 16px;
+  }
+  .warranty-form {
+    flex-direction: column;
+  }
+  .warranty-form .btn {
+    width: 100%;
+  }
+  .calc-grid {
+    padding: 16px;
+  }
+  .fps-table th,
+  .fps-table td {
+    padding: 10px 4px;
+    font-size: .82rem;
+  }
+}
+
