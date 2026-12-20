@@ -352,29 +352,50 @@ section { padding: 65px 0; scroll-margin-top: 70px; }
   body {
     background-attachment: scroll;
   }
+  .container {
+    padding: 0 14px;
+  }
   .logo {
     white-space: nowrap;
-    font-size: 1.2rem;
+    font-size: 1.15rem;
   }
   .nav {
     flex-direction: column;
     height: auto;
-    padding: 8px 0;
-    gap: 6px;
+    padding: 10px 0;
+    gap: 8px;
   }
   .nav-links {
     width: 100%;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 4px 10px;
-    overflow: visible;
-    white-space: normal;
+    gap: 6px 8px;
   }
   .nav-links a {
-    font-size: .78rem;
+    display: inline-block;
+    font-size: .74rem;
+    padding: 4px 9px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 99px;
+    color: #e5e5e5;
   }
   .hero {
-    padding: 36px 0 28px;
+    padding: 28px 0 24px;
+  }
+  .badge {
+    font-size: .72rem;
+    padding: 5px 12px;
+    line-height: 1.35;
+    border-radius: 12px;
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    font-size: 1.75rem;
+  }
+  .hero p {
+    font-size: .92rem;
+    margin-bottom: 20px;
   }
   .hero-actions {
     flex-direction: row;
@@ -388,15 +409,15 @@ section { padding: 65px 0; scroll-margin-top: 70px; }
     width: auto;
   }
   section {
-    padding: 40px 0;
-    scroll-margin-top: 90px;
+    padding: 36px 0;
+    scroll-margin-top: 95px;
   }
   .section-title {
-    font-size: 1.55rem;
+    font-size: 1.5rem;
   }
   .section-sub {
-    margin-bottom: 24px;
-    font-size: .92rem;
+    margin-bottom: 22px;
+    font-size: .9rem;
   }
   .grid-4,
   .grid-3,
@@ -421,3 +442,4 @@ section { padding: 65px 0; scroll-margin-top: 70px; }
     font-size: .82rem;
   }
 }
+
