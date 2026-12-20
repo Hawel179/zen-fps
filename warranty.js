@@ -34,5 +34,9 @@ window.WARRANTY = {
   "SB26-009": {
     "date": "20.12.2026",
     "model": "GTX 1060 Optimal"
+  },
+  "SB26-010": {
+    "date": "20.12.2026",
+    "model": "1060"
   }
 };
