@@ -354,39 +354,42 @@ section { padding: 65px 0; scroll-margin-top: 70px; }
   }
   .logo {
     white-space: nowrap;
-    font-size: 1.25rem;
+    font-size: 1.2rem;
   }
   .nav {
     flex-direction: column;
     height: auto;
-    padding: 10px 0;
-    gap: 8px;
+    padding: 8px 0;
+    gap: 6px;
   }
   .nav-links {
     width: 100%;
-    overflow-x: auto;
-    justify-content: flex-start;
-    gap: 16px;
-    padding-bottom: 4px;
-    white-space: nowrap;
-    -webkit-overflow-scrolling: touch;
-  }
-  .nav-links::-webkit-scrollbar {
-    display: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 10px;
+    overflow: visible;
+    white-space: normal;
   }
   .nav-links a {
-    font-size: .85rem;
+    font-size: .78rem;
   }
   .hero {
-    padding: 45px 0 35px;
+    padding: 36px 0 28px;
   }
   .hero-actions {
-    flex-direction: column;
-    align-items: stretch;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  .hero-actions .btn {
+    padding: 9px 12px;
+    font-size: .8rem;
+    width: auto;
   }
   section {
     padding: 40px 0;
-    scroll-margin-top: 95px;
+    scroll-margin-top: 90px;
   }
   .section-title {
     font-size: 1.55rem;
@@ -418,4 +421,3 @@ section { padding: 65px 0; scroll-margin-top: 70px; }
     font-size: .82rem;
   }
 }
-
