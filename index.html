@@ -3,13 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <meta http-equiv="Pragma" content="no-cache">
-  <meta http-equiv="Expires" content="0">
   <title>Zen & FPS — Игровые сборки ПК с проверкой в г. Кольчугино</title>
-  <script>
-    document.write('<link rel="stylesheet" href="style.css?t=' + Date.now() + '">');
-  </script>
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 
@@ -84,7 +79,7 @@
       </div>
     </div>
   </section>
-  <!-- Услуги -->
+    <!-- Услуги -->
   <section id="services">
     <div class="container">
       <h2 class="section-title">Услуги</h2>
@@ -212,13 +207,10 @@
     </div>
   </footer>
 
-  <!-- Подключение данных и скриптов с принудительным сбросом кэша -->
-  <script>
-    const ts = Date.now();
-    document.write('<script src="builds.js?t=' + ts + '"><\/script>');
-    document.write('<script src="app.js?t=' + ts + '"><\/script>');
-    document.write('<script src="warranty.js?t=' + ts + '"><\/script>');
-  </script>
+  <!-- Подключение данных и скриптов -->
+  <script src="builds.js?v=6"></script>
+  <script src="app.js?v=6"></script>
+  <script src="warranty.js?v=6"></script>
 
   <script>
     function renderBuilds() {
@@ -310,3 +302,4 @@
   </script>
 </body>
 </html>
+
