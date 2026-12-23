@@ -24,7 +24,7 @@ window.WARRANTY = {
     "model": "GTX 1060 Optimal"
   },
   "SB26-007": {
-    "date": "20.12.2026",
+    "date": "11.11.1111",
     "model": "CyberStart i5"
   },
   "SB26-008": {
