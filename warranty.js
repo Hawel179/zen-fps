@@ -32,7 +32,7 @@ window.WARRANTY = {
     "model": "GTX 1070 Gaming"
   },
   "SB26-009": {
-    "date": "01.01.2027",
+    "date": "11.11.1111",
     "model": "GTX 1060 Optimal"
   }
 };
