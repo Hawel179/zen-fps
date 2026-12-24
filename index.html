@@ -82,7 +82,7 @@
       </div>
     </div>
   </section>
-  <section id="fps">
+    <section id="fps">
     <div class="container">
       <h2 class="section-title">Показатели FPS в играх</h2>
       <p class="section-sub">Выберите комплектующие и посмотрите ориентировочный FPS в Full HD (1920×1080)</p>
@@ -135,9 +135,9 @@
 </main>
 
 <footer><div class="container">© 2026 Zen &amp; FPS — Сборка и продажа проверенных ПК. г. Кольчугино, Владимирская область | Telegram: @Dannikiti</div></footer>
-<script src="app.js?v=23"></script>
-<script src="builds.js?t=3"></script>
-<script src="warranty.js?t=3"></script>
+<script src="app.js?v=25"></script>
+<script src="builds.js?t=5"></script>
+<script src="warranty.js?t=5"></script>
 <script>
 function renderBuilds(list) {
   const box = document.getElementById('buildsGrid');
@@ -155,7 +155,7 @@ function renderBuilds(list) {
       <div>
         <div class="price">${b.price}</div>
         <div class="btn-group">
-          <a href="${b.link}" target="_blank" rel="noopener" class="btn">Купить</a>
+          <a href="buy.html?title=${encodeURIComponent(b.title)}&price=${encodeURIComponent(b.price)}&avito=${encodeURIComponent(b.link)}&youla=${encodeURIComponent(b.youla || '')}" class="btn">Купить</a>
           <a href="#fps" class="btn btn-outline" onclick="setPresetByName('${b.cpuPreset}','${b.gpuPreset}','${b.ramPreset}')">Тест FPS</a>
         </div>
       </div>

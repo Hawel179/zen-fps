@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Покупка ПК — Zen &amp; FPS</title>
+  <link rel="stylesheet" href="style.css?v=7">
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="index.html" class="logo">ZEN &amp;<span>FPS</span></a>
+    <a href="index.html#builds" class="btn btn-outline" style="padding:8px 14px">← Назад к сборкам</a>
+  </div>
+</header>
+
+<main>
+  <section style="padding:60px 0">
+    <div class="container" style="max-width:620px">
+      <div class="card card-active" style="text-align:center;padding:30px 24px">
+        <span class="badge" style="margin-bottom:12px">Оформление заказа и проверка перед покупкой</span>
+        <h1 id="pcTitle" style="font-size:1.85rem;margin-bottom:6px">Игровой ПК Zen &amp; FPS</h1>
+        <div id="pcPrice" class="price" style="margin-bottom:12px"></div>
+        <p style="margin-bottom:24px">Выберите удобную площадку для связи, проверки в тестах или заказа Авито / Юла Доставкой:</p>
+
+        <div style="display:grid;gap:12px">
+          <a id="btnAvito" href="#" target="_blank" rel="noopener" class="btn btn-outline" style="padding:14px;font-size:1rem">Купить через Авито (Авито Доставка)</a>
+          <a id="btnYoula" href="#" target="_blank" rel="noopener" class="btn btn-outline" style="padding:14px;font-size:1rem">Купить через Юлу</a>
+          <a id="btnTg" href="#" class="btn btn-outline" style="padding:14px;font-size:1rem">Написать в Telegram (@Dannikiti)</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="container">© 2026 Zen &amp; FPS — г. Кольчугино, Владимирская область</div></footer>
+
+<script>
+const p = new URLSearchParams(location.search);
+const title = p.get('title') || 'Игровой ПК Zen & FPS';
+const price = p.get('price') || '';
+const avito = p.get('avito') || ('https://' + 'www.avito.ru/brands/f734abdb51b17464934014f28e9bab50');
+const youla = p.get('youla') || ('https://' + 'youla.ru');
+
+document.getElementById('pcTitle').textContent = title;
+document.getElementById('pcPrice').textContent = price;
+document.getElementById('btnAvito').href = avito;
+document.getElementById('btnYoula').href = youla;
+
+const rawText = `Здравствуйте! Хочу приобрести сборку «${title}»${price ? ' (' + price + ')' : ''} с сайта Zen & FPS.`;
+const msg = encodeURIComponent(rawText);
+const webTg = 'https://' + 't.me/Dannikiti?text=' + msg;
+const appTg = 'tg://resolve?domain=Dannikiti&text=' + msg;
+
+const btnTg = document.getElementById('btnTg');
+btnTg.href = webTg;
+btnTg.onclick = function(e) {
+  e.preventDefault();
+  window.location.href = appTg;
+  setTimeout(() => { window.open(webTg, '_blank'); }, 600);
+};
+</script>
+</body>
+</html>
