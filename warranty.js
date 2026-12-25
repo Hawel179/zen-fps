@@ -28,7 +28,7 @@ window.WARRANTY = {
     "model": "CyberStart i5"
   },
   "SB26-008": {
-    "date": "11.11.1111",
+    "date": "25.12.2026",
     "model": "GTX 1070 Gaming"
   },
   "SB26-009": {
